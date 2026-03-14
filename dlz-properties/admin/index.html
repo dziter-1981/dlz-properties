@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Dashboard | DLZ Properties LLC</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    body { background: var(--bg); }
+    .admin-full { display: flex; min-height: 100vh; }
+    .admin-sidebar { width: 260px; flex-shrink: 0; background: var(--dark); height: 100vh; position: fixed; left: 0; top: 0; overflow-y: auto; display: flex; flex-direction: column; }
+    .admin-sidebar-logo { padding: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 0.75rem; }
+    .admin-sidebar-logo img { height: 36px; filter: brightness(10); }
+    .admin-sidebar-logo .text { }
+    .admin-sidebar-logo .brand { color: var(--white); font-family: var(--font-heading); font-size: 1rem; font-weight: 700; }
+    .admin-sidebar-logo .sub { color: rgba(255,255,255,0.4); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .admin-nav { padding: 1.25rem; flex: 1; }
+    .admin-nav-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.3); padding: 0 0.5rem; margin: 1rem 0 0.4rem; display: block; }
+    .admin-nav a { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.75rem; border-radius: var(--radius-md); color: rgba(255,255,255,0.6); font-size: 0.875rem; transition: var(--transition); margin-bottom: 0.15rem; }
+    .admin-nav a:hover, .admin-nav a.active { background: rgba(255,255,255,0.1); color: var(--white); }
+    .admin-nav a i { width: 16px; opacity: 0.8; }
+    .admin-logout { padding: 1.25rem; border-top: 1px solid rgba(255,255,255,0.1); }
+    .admin-logout button { display: flex; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.5); font-size: 0.85rem; background: none; border: none; cursor: pointer; padding: 0.5rem 0.75rem; border-radius: var(--radius-md); width: 100%; transition: var(--transition); }
+    .admin-logout button:hover { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.8); }
+    .admin-content { margin-left: 260px; min-height: 100vh; display: flex; flex-direction: column; }
+    .admin-topbar { background: var(--white); border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+    .admin-topbar h1 { font-size: 1.25rem; margin: 0; }
+    .admin-page { padding: 2rem; flex: 1; }
+    .admin-section { display: none; }
+    .admin-section.active { display: block; }
+    .stat-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 2rem; }
+    .stat-card { background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 1.5rem; }
+    .stat-card .icon { width: 44px; height: 44px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: 1rem; }
+    .stat-card .number { font-family: var(--font-heading); font-size: 2rem; font-weight: 700; color: var(--primary); line-height: 1; }
+    .stat-card .label { font-size: 0.8rem; color: var(--text-light); margin-top: 0.25rem; }
+    .data-card { background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border); margin-bottom: 1.5rem; overflow: hidden; }
+    .data-card-header { padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .data-card-header h3 { margin: 0; font-size: 1rem; }
+    .data-card-body { padding: 1.5rem; }
+    .avail-prop { display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: var(--bg); border-radius: var(--radius-md); border: 1px solid var(--border); margin-bottom: 0.75rem; }
+    .avail-prop-info { display: flex; align-items: center; gap: 1rem; }
+    .avail-prop-img { width: 64px; height: 48px; border-radius: var(--radius-sm); overflow: hidden; }
+    .avail-prop-img img { width: 100%; height: 100%; object-fit: cover; }
+    .avail-prop-actions { display: flex; gap: 0.5rem; }
+    @media (max-width: 900px) { .admin-sidebar { display: none; } .admin-content { margin-left: 0; } .stat-cards { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- ── LOGIN SCREEN ── -->
+<div id="adminLogin">
+  <div class="admin-login">
+    <div class="admin-login-card">
+      <div style="text-align:center;margin-bottom:2rem">
+        <img src="../images/logo.png" alt="DLZ Properties" style="height:56px;margin:0 auto 1rem;display:block" onerror="this.style.display='none'">
+        <h2 style="font-size:1.5rem;margin-bottom:0.25rem">Owner Login</h2>
+        <p style="color:var(--text-light);font-size:0.875rem">DLZ Properties LLC Dashboard</p>
+      </div>
+
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="adminPass" class="form-control" placeholder="Enter password" required autocomplete="current-password">
+        </div>
+        <div id="adminError" class="d-none" style="background:#FDE8E8;border:1px solid #FFCDD2;border-radius:var(--radius-md);padding:0.75rem 1rem;font-size:0.875rem;color:var(--error);margin-bottom:1rem">
+          <i class="fas fa-exclamation-circle" style="margin-right:0.4rem"></i>Incorrect password. Please try again.
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg"><i class="fas fa-lock-open"></i> Login</button>
+      </form>
+
+      <div style="text-align:center;margin-top:1.5rem;font-size:0.78rem;color:var(--text-light)">
+        <i class="fas fa-info-circle" style="margin-right:0.3rem"></i>
+        Default password: <strong>admin</strong> — Change this in the JS file before deploying.
+      </div>
+      <div style="text-align:center;margin-top:1rem">
+        <a href="../index.html" style="font-size:0.85rem;color:var(--secondary)">← Back to Website</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── DASHBOARD ── -->
+<div id="adminDashboard" class="d-none admin-full">
+
+  <!-- Sidebar -->
+  <div class="admin-sidebar">
+    <div class="admin-sidebar-logo">
+      <img src="../images/logo.png" alt="DLZ" onerror="this.style.display='none'">
+      <div class="text"><div class="brand">DLZ Properties</div><div class="sub">Admin Dashboard</div></div>
+    </div>
+    <div class="admin-nav">
+      <span class="admin-nav-label">Main</span>
+      <a href="#" class="active" onclick="showSection('overview')"><i class="fas fa-tachometer-alt"></i> Overview</a>
+      <a href="#" onclick="showSection('applications')"><i class="fas fa-file-alt"></i> Applications</a>
+      <a href="#" onclick="showSection('leads')"><i class="fas fa-users"></i> Leads / Waitlist</a>
+      <a href="#" onclick="showSection('availability')"><i class="fas fa-calendar-alt"></i> Availability</a>
+
+      <span class="admin-nav-label">Properties</span>
+      <a href="../properties/120-washington.html" target="_blank"><i class="fas fa-home"></i> 120 Washington Pl</a>
+      <a href="../properties/124-washington.html" target="_blank"><i class="fas fa-home"></i> 124 Washington Pl</a>
+      <a href="../properties/3652-country-pointe.html" target="_blank"><i class="fas fa-home"></i> 3652 Country Pointe</a>
+      <a href="../properties/3789-palace-drive.html" target="_blank"><i class="fas fa-home"></i> 3789 Palace Drive</a>
+
+      <span class="admin-nav-label">Settings</span>
+      <a href="#" onclick="showSection('settings')"><i class="fas fa-cog"></i> Settings</a>
+      <a href="../index.html" target="_blank"><i class="fas fa-external-link-alt"></i> View Website</a>
+    </div>
+    <div class="admin-logout">
+      <button onclick="adminLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="admin-content">
+    <div class="admin-topbar">
+      <h1 id="adminPageTitle">Dashboard Overview</h1>
+      <div style="display:flex;align-items:center;gap:1rem">
+        <span style="font-size:0.875rem;color:var(--text-light)" id="adminDate"></span>
+        <button onclick="adminLogout()" class="btn btn-ghost btn-sm"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+
+    <div class="admin-page">
+
+      <!-- ── Overview Section ── -->
+      <div id="section-overview" class="admin-section active">
+        <div class="stat-cards">
+          <div class="stat-card">
+            <div class="icon" style="background:rgba(139,28,44,0.1);color:var(--primary)"><i class="fas fa-file-alt"></i></div>
+            <div class="number" id="statApps">0</div>
+            <div class="label">Applications Received</div>
+          </div>
+          <div class="stat-card">
+            <div class="icon" style="background:rgba(30,52,114,0.1);color:var(--secondary)"><i class="fas fa-bell"></i></div>
+            <div class="number" id="statLeads">0</div>
+            <div class="label">Waitlist / Leads</div>
+          </div>
+          <div class="stat-card">
+            <div class="icon" style="background:rgba(45,125,70,0.1);color:var(--success)"><i class="fas fa-check-circle"></i></div>
+            <div class="number">2</div>
+            <div class="label">Properties Available</div>
+          </div>
+          <div class="stat-card">
+            <div class="icon" style="background:rgba(201,160,64,0.15);color:var(--accent)"><i class="fas fa-home"></i></div>
+            <div class="number">4</div>
+            <div class="label">Total Properties</div>
+          </div>
+        </div>
+
+        <!-- Quick Status -->
+        <div class="data-card">
+          <div class="data-card-header"><h3><i class="fas fa-home" style="color:var(--accent);margin-right:0.4rem"></i> Property Status</h3></div>
+          <div class="data-card-body">
+            <div class="avail-prop">
+              <div class="avail-prop-info">
+                <div class="avail-prop-img"><img src="https://picsum.photos/seed/120wash/100/70" alt=""></div>
+                <div>
+                  <div style="font-weight:700;font-size:0.9rem">120 Washington Place</div>
+                  <div style="font-size:0.78rem;color:var(--text-light)">State College, PA · Annual Lease</div>
+                </div>
+              </div>
+              <div class="avail-prop-actions">
+                <span class="badge badge-rented">Occupied</span>
+                <a href="../properties/120-washington.html" target="_blank" class="btn btn-ghost btn-sm"><i class="fas fa-eye"></i></a>
+              </div>
+            </div>
+            <div class="avail-prop">
+              <div class="avail-prop-info">
+                <div class="avail-prop-img"><img src="https://picsum.photos/seed/124wash/100/70" alt=""></div>
+                <div>
+                  <div style="font-weight:700;font-size:0.9rem">124 Washington Place</div>
+                  <div style="font-size:0.78rem;color:var(--text-light)">State College, PA · Short-Term</div>
+                </div>
+              </div>
+              <div class="avail-prop-actions">
+                <span class="badge badge-available">Available June 1</span>
+                <a href="../properties/124-washington.html" target="_blank" class="btn btn-ghost btn-sm"><i class="fas fa-eye"></i></a>
+              </div>
+            </div>
+            <div class="avail-prop">
+              <div class="avail-prop-info">
+                <div class="avail-prop-img"><img src="https://picsum.photos/seed/3652country/100/70" alt=""></div>
+                <div>
+                  <div style="font-weight:700;font-size:0.9rem">3652 Country Pointe Place</div>
+                  <div style="font-size:0.78rem;color:var(--text-light)">Palm Harbor, FL · Annual Lease</div>
+                </div>
+              </div>
+              <div class="avail-prop-actions">
+                <span class="badge badge-rented">Occupied</span>
+                <a href="../properties/3652-country-pointe.html" target="_blank" class="btn btn-ghost btn-sm"><i class="fas fa-eye"></i></a>
+              </div>
+            </div>
+            <div class="avail-prop">
+              <div class="avail-prop-info">
+                <div class="avail-prop-img"><img src="https://picsum.photos/seed/3789palace/100/70" alt=""></div>
+                <div>
+                  <div style="font-weight:700;font-size:0.9rem">3789 Palace Drive</div>
+                  <div style="font-size:0.78rem;color:var(--text-light)">Palm Harbor, FL · Annual Lease</div>
+                </div>
+              </div>
+              <div class="avail-prop-actions">
+                <span class="badge badge-available">Available June 1</span>
+                <a href="../properties/3789-palace-drive.html" target="_blank" class="btn btn-ghost btn-sm"><i class="fas fa-eye"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Applications Preview -->
+        <div class="data-card">
+          <div class="data-card-header">
+            <h3><i class="fas fa-file-alt" style="color:var(--accent);margin-right:0.4rem"></i> Recent Applications</h3>
+            <button onclick="showSection('applications')" class="btn btn-ghost btn-sm">View All</button>
+          </div>
+          <div class="data-card-body">
+            <div id="recentApps"><p style="color:var(--text-light);font-size:0.875rem">No applications yet.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Applications Section ── -->
+      <div id="section-applications" class="admin-section">
+        <div class="data-card">
+          <div class="data-card-header">
+            <h3><i class="fas fa-file-alt" style="color:var(--accent);margin-right:0.4rem"></i> Tenant Applications</h3>
+            <div style="display:flex;gap:0.5rem">
+              <button onclick="exportData('applications')" class="btn btn-ghost btn-sm"><i class="fas fa-download"></i> Export CSV</button>
+              <button onclick="clearData('applications')" class="btn btn-ghost btn-sm" style="color:var(--error)"><i class="fas fa-trash"></i> Clear All</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Phone</th><th>Property</th><th>Type</th><th>Status</th></tr></thead>
+              <tbody id="applicationsTable"><tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--text-light)">No applications received yet.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Leads Section ── -->
+      <div id="section-leads" class="admin-section">
+        <div class="data-card">
+          <div class="data-card-header">
+            <h3><i class="fas fa-users" style="color:var(--accent);margin-right:0.4rem"></i> Waiting List & Leads</h3>
+            <button onclick="exportData('leads')" class="btn btn-ghost btn-sm"><i class="fas fa-download"></i> Export CSV</button>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead><tr><th>Date</th><th>Email</th><th>Name</th><th>Property Interest</th><th>Source</th></tr></thead>
+              <tbody id="leadsTable"><tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-light)">No leads captured yet.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Availability Section ── -->
+      <div id="section-availability" class="admin-section">
+        <div class="data-card">
+          <div class="data-card-header"><h3><i class="fas fa-calendar-alt" style="color:var(--accent);margin-right:0.4rem"></i> Manage Availability</h3></div>
+          <div class="data-card-body">
+            <p style="margin-bottom:1.5rem;color:var(--text-light);font-size:0.9rem">Update availability dates for each property. These notes are stored locally. For production, connect to a backend or property management system.</p>
+
+            <div style="display:flex;flex-direction:column;gap:1.5rem">
+              <div style="background:var(--bg);border-radius:var(--radius-lg);padding:1.25rem;border:1px solid var(--border)">
+                <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem">
+                  <img src="https://picsum.photos/seed/124wash/80/60" style="width:56px;height:40px;object-fit:cover;border-radius:6px" alt="">
+                  <div><div style="font-weight:700">124 Washington Place, State College</div><span class="badge badge-available" style="font-size:0.7rem">Available June 1, 2026</span></div>
+                </div>
+                <div style="display:flex;gap:0.75rem;align-items:flex-end">
+                  <div style="flex:1">
+                    <label class="form-label">Available From Date</label>
+                    <input type="date" id="avail124" class="form-control" value="2026-06-01">
+                  </div>
+                  <div style="flex:1">
+                    <label class="form-label">Notes</label>
+                    <input type="text" id="note124" class="form-control" placeholder="Booking notes...">
+                  </div>
+                  <button onclick="saveAvailability('124-washington', document.getElementById('avail124').value, document.getElementById('note124').value)" class="btn btn-primary btn-sm">Save</button>
+                </div>
+              </div>
+
+              <div style="background:var(--bg);border-radius:var(--radius-lg);padding:1.25rem;border:1px solid var(--border)">
+                <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem">
+                  <img src="https://picsum.photos/seed/3789palace/80/60" style="width:56px;height:40px;object-fit:cover;border-radius:6px" alt="">
+                  <div><div style="font-weight:700">3789 Palace Drive, Palm Harbor</div><span class="badge badge-available" style="font-size:0.7rem">Available June 1, 2026</span></div>
+                </div>
+                <div style="display:flex;gap:0.75rem;align-items:flex-end">
+                  <div style="flex:1">
+                    <label class="form-label">Available From Date</label>
+                    <input type="date" id="avail3789" class="form-control" value="2026-06-01">
+                  </div>
+                  <div style="flex:1">
+                    <label class="form-label">Notes</label>
+                    <input type="text" id="note3789" class="form-control" placeholder="Lease notes...">
+                  </div>
+                  <button onclick="saveAvailability('3789-palace-drive', document.getElementById('avail3789').value, document.getElementById('note3789').value)" class="btn btn-primary btn-sm">Save</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="notice-box info" style="margin-top:1.5rem">
+              <strong>Production Note</strong>
+              For a fully dynamic calendar, consider integrating with Avail, Buildium, or AppFolio. The current system stores data locally and is suitable for basic use.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Settings Section ── -->
+      <div id="section-settings" class="admin-section">
+        <div class="data-card">
+          <div class="data-card-header"><h3><i class="fas fa-cog" style="color:var(--accent);margin-right:0.4rem"></i> Dashboard Settings</h3></div>
+          <div class="data-card-body" style="max-width:600px">
+            <div class="form-group">
+              <label class="form-label">Contact Email</label>
+              <input type="email" class="form-control" value="info@dlzproperties.com" placeholder="info@dlzproperties.com">
+              <div class="form-hint">Applications and inquiries are sent to this address.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Google Analytics ID</label>
+              <input type="text" class="form-control" placeholder="G-XXXXXXXXXX">
+              <div class="form-hint">Enter your Google Analytics 4 Measurement ID.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Zelle Contact</label>
+              <input type="text" class="form-control" placeholder="Phone number or email registered with Zelle">
+            </div>
+            <div class="form-group">
+              <label class="form-label">CashApp $Cashtag</label>
+              <input type="text" class="form-control" placeholder="$YourCashTag">
+            </div>
+
+            <div class="notice-box warning" style="margin-top:1rem">
+              <strong>Security Note</strong>
+              This dashboard uses browser session storage for authentication. For production, implement proper server-side authentication (Netlify Identity, Auth0, etc.).
+              Change the admin password by updating the <code>ADMIN_PASS_HASH</code> in <code>js/main.js</code>.
+            </div>
+
+            <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border)">
+              <h4 style="margin-bottom:1rem">Recommended Integrations</h4>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
+                <div style="background:var(--bg);border-radius:var(--radius-md);padding:1rem;border:1px solid var(--border)">
+                  <strong style="display:block;font-size:0.875rem">Avail</strong>
+                  <span style="font-size:0.78rem;color:var(--text-light)">Free property management software. Lease signing, rent collection, maintenance.</span>
+                </div>
+                <div style="background:var(--bg);border-radius:var(--radius-md);padding:1rem;border:1px solid var(--border)">
+                  <strong style="display:block;font-size:0.875rem">FormSubmit.co</strong>
+                  <span style="font-size:0.78rem;color:var(--text-light)">Forward form submissions to email without a backend server.</span>
+                </div>
+                <div style="background:var(--bg);border-radius:var(--radius-md);padding:1rem;border:1px solid var(--border)">
+                  <strong style="display:block;font-size:0.875rem">Google Analytics 4</strong>
+                  <span style="font-size:0.78rem;color:var(--text-light)">Track visitors, property page views, and conversion events.</span>
+                </div>
+                <div style="background:var(--bg);border-radius:var(--radius-md);padding:1rem;border:1px solid var(--border)">
+                  <strong style="display:block;font-size:0.875rem">Netlify Identity</strong>
+                  <span style="font-size:0.78rem;color:var(--text-light)">Proper authentication for static site admin access.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /admin-page -->
+  </div><!-- /admin-content -->
+</div><!-- /adminDashboard -->
+
+<script src="../js/main.js"></script>
+<script>
+function showSection(name) {
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.admin-nav a').forEach(a => a.classList.remove('active'));
+  const section = document.getElementById('section-' + name);
+  if (section) section.classList.add('active');
+  const titles = { overview: 'Dashboard Overview', applications: 'Tenant Applications', leads: 'Leads & Waitlist', availability: 'Manage Availability', settings: 'Settings' };
+  document.getElementById('adminPageTitle').textContent = titles[name] || 'Dashboard';
+}
+
+// Show current date
+document.getElementById('adminDate').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+function loadLeadsTable() {
+  const leadsTable = document.getElementById('leadsTable');
+  if (!leadsTable) return;
+  const keys = ['waitlist', 'notify', 'general', 'pa-waitlist', 'fl-waitlist', '120-washington', '124-washington', '3652-country-pointe', '3789-palace-drive', '120-washington-waitlist', '3652-country-waitlist'];
+  let allLeads = [];
+  keys.forEach(k => {
+    const leads = JSON.parse(localStorage.getItem(`dlz_leads_${k}`) || '[]');
+    leads.forEach(l => allLeads.push({ ...l, source: k }));
+  });
+  if (allLeads.length === 0) {
+    leadsTable.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-light)">No leads captured yet.</td></tr>';
+    return;
+  }
+  allLeads.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+  leadsTable.innerHTML = allLeads.map(l => `<tr><td>${new Date(l.timestamp).toLocaleDateString()}</td><td>${l.email || ''}</td><td>${l.name || '—'}</td><td>${l.property || l.source}</td><td>${l.source}</td></tr>`).join('');
+  document.getElementById('statLeads').textContent = allLeads.length;
+}
+
+function saveAvailability(key, date, notes) {
+  const data = JSON.parse(localStorage.getItem('dlz_availability') || '{}');
+  data[key] = { date, notes, updated: new Date().toISOString() };
+  localStorage.setItem('dlz_availability', JSON.stringify(data));
+  alert('Availability saved for ' + key + '!');
+}
+
+function exportData(type) {
+  let data = [];
+  let headers = [];
+  if (type === 'applications') {
+    data = JSON.parse(localStorage.getItem('dlz_applications') || '[]');
+    headers = ['Date', 'First Name', 'Last Name', 'Email', 'Phone', 'Property', 'Move-In Date', 'Occupants', 'Employer', 'Type'];
+    data = data.map(a => [new Date(a.timestamp).toLocaleDateString(), a.firstName||'', a.lastName||'', a.email||'', a.phone||'', a.property||'', a.moveInDate||'', a.occupants||'', a.employer||'', a.application_type||'']);
+  } else {
+    const keys = ['waitlist', 'notify', 'general', 'pa-waitlist', 'fl-waitlist', '120-washington', '124-washington', '3652-country-pointe', '3789-palace-drive'];
+    keys.forEach(k => { JSON.parse(localStorage.getItem(`dlz_leads_${k}`) || '[]').forEach(l => data.push([new Date(l.timestamp).toLocaleDateString(), l.email||'', l.name||'', l.property||k, k])); });
+    headers = ['Date', 'Email', 'Name', 'Property', 'Source'];
+  }
+  const csv = [headers.join(','), ...data.map(row => row.map(cell => `"${String(cell).replace(/"/g,'""')}"`).join(','))].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `dlz-${type}-${new Date().toISOString().split('T')[0]}.csv`; a.click();
+}
+
+function clearData(type) {
+  if (confirm(`Clear all ${type}? This cannot be undone.`)) {
+    if (type === 'applications') { localStorage.removeItem('dlz_applications'); loadAdminData(); }
+  }
+}
+
+// Override loadAdminData from main.js to also load leads
+const origLoad = window.loadAdminData;
+window.loadAdminData = function() {
+  if (origLoad) origLoad();
+  loadLeadsTable();
+  // Load recent apps preview
+  const apps = JSON.parse(localStorage.getItem('dlz_applications') || '[]');
+  const recent = document.getElementById('recentApps');
+  if (recent) {
+    if (apps.length === 0) { recent.innerHTML = '<p style="color:var(--text-light);font-size:0.875rem">No applications received yet.</p>'; }
+    else { recent.innerHTML = `<p style="font-size:0.875rem;color:var(--text-light)">${apps.length} application(s) received. <button onclick="showSection('applications')" style="color:var(--secondary);background:none;border:none;cursor:pointer;font-weight:600">View all →</button></p>`; }
+  }
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Availability & Booking | DLZ Properties LLC</title>
+  <meta name="description" content="Check availability for DLZ Properties rentals. Two properties available June 1, 2026: 124 Washington Place (State College short-term) and 3789 Palace Drive (Palm Harbor annual lease).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .avail-card { background: var(--white); border-radius: var(--radius-xl); border: 1px solid var(--border); box-shadow: var(--shadow-md); overflow: hidden; }
+    .avail-card-header { display: grid; grid-template-columns: 240px 1fr; }
+    .avail-card-img { height: 200px; overflow: hidden; }
+    .avail-card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .avail-card-meta { padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .avail-card-body { padding: 1.5rem; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 360px; gap: 2rem; }
+    .property-status-bar { display: flex; align-items: center; gap: 1.5rem; padding: 1rem 1.5rem; border-radius: var(--radius-lg); margin-bottom: 2rem; }
+    .property-status-bar.available { background: #E8F5E9; border: 1px solid #A5D6A7; }
+    .property-status-bar.occupied { background: #FDE8E8; border: 1px solid #FFCDD2; }
+    @media (max-width: 768px) { .avail-card-header { grid-template-columns: 1fr; } .avail-card-img { height: 220px; } .avail-card-body { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="DLZ Properties LLC" onerror="this.style.display='none'">
+      <div class="nav-logo-text"><div class="brand-name">DLZ Properties</div><div class="brand-sub">LLC</div></div>
+    </a>
+    <ul class="nav-links">
+      <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+      <li class="nav-item">
+        <a href="#" class="nav-link has-dropdown">Properties</a>
+        <div class="nav-dropdown">
+          <a href="pennsylvania.html"><i class="fas fa-map-marker-alt"></i> Pennsylvania</a>
+          <a href="florida.html"><i class="fas fa-map-marker-alt"></i> Florida</a>
+          <div class="nav-dropdown-divider"></div>
+          <a href="properties/120-washington.html"><i class="fas fa-home"></i> 120 Washington Pl, SC</a>
+          <a href="properties/124-washington.html"><i class="fas fa-home"></i> 124 Washington Pl, SC</a>
+          <a href="properties/3652-country-pointe.html"><i class="fas fa-home"></i> 3652 Country Pointe, PH</a>
+          <a href="properties/3789-palace-drive.html"><i class="fas fa-home"></i> 3789 Palace Drive, PH</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="availability.html" class="nav-link active">Availability</a></li>
+      <li class="nav-item"><a href="apply.html" class="nav-link">Apply / Book</a></li>
+      <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+      <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-cta"><a href="apply.html" class="btn btn-primary btn-sm">Apply Now</a></div>
+    <button class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-mobile" id="mobileNav">
+  <div class="nav-mobile-section"><h6>Navigation</h6>
+    <a href="index.html">Home</a><a href="availability.html">Availability</a>
+    <a href="apply.html">Apply / Book</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-mobile-section"><h6>Properties</h6>
+    <a href="pennsylvania.html">Pennsylvania Properties</a><a href="florida.html">Florida Properties</a>
+    <a href="properties/120-washington.html">120 Washington Pl</a><a href="properties/124-washington.html">124 Washington Pl</a>
+    <a href="properties/3652-country-pointe.html">3652 Country Pointe</a><a href="properties/3789-palace-drive.html">3789 Palace Drive</a>
+  </div>
+  <a href="apply.html" class="btn btn-primary">Apply / Book Now</a>
+</div>
+
+<!-- Page Hero -->
+<div class="page-hero page-top">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Availability & Booking</span></div>
+    <h1>Availability & Booking</h1>
+    <p>Current availability for all DLZ Properties. Two properties opening June 1, 2026.</p>
+  </div>
+</div>
+
+<!-- Quick Status Overview -->
+<section class="section-sm" style="background:var(--bg)">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:2rem">
+      <div class="eyebrow">Current Status</div>
+      <h2>All Properties at a Glance</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="grid-4">
+      <div style="background:var(--white);border-radius:var(--radius-lg);padding:1.25rem;border:2px solid #A5D6A7;text-align:center;box-shadow:var(--shadow-sm)">
+        <div style="font-size:1.5rem;color:#2D7D46;margin-bottom:0.25rem"><i class="fas fa-check-circle"></i></div>
+        <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-light);margin-bottom:0.25rem">Available June 1</div>
+        <div style="font-weight:700;font-size:0.95rem;color:var(--dark)">124 Washington Pl</div>
+        <div style="font-size:0.78rem;color:var(--text-light)">State College, PA</div>
+        <span class="badge badge-short-term" style="margin-top:0.5rem">Short-Term</span>
+      </div>
+      <div style="background:var(--white);border-radius:var(--radius-lg);padding:1.25rem;border:2px solid #A5D6A7;text-align:center;box-shadow:var(--shadow-sm)">
+        <div style="font-size:1.5rem;color:#2D7D46;margin-bottom:0.25rem"><i class="fas fa-check-circle"></i></div>
+        <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-light);margin-bottom:0.25rem">Available June 1</div>
+        <div style="font-weight:700;font-size:0.95rem;color:var(--dark)">3789 Palace Drive</div>
+        <div style="font-size:0.78rem;color:var(--text-light)">Palm Harbor, FL</div>
+        <span class="badge badge-long-term" style="margin-top:0.5rem">Annual Lease</span>
+      </div>
+      <div style="background:var(--white);border-radius:var(--radius-lg);padding:1.25rem;border:1px solid #FFCDD2;text-align:center;box-shadow:var(--shadow-sm)">
+        <div style="font-size:1.5rem;color:var(--error);margin-bottom:0.25rem"><i class="fas fa-times-circle"></i></div>
+        <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-light);margin-bottom:0.25rem">Occupied</div>
+        <div style="font-weight:700;font-size:0.95rem;color:var(--dark)">120 Washington Pl</div>
+        <div style="font-size:0.78rem;color:var(--text-light)">State College, PA</div>
+        <span class="badge badge-rented" style="margin-top:0.5rem">Join Waitlist</span>
+      </div>
+      <div style="background:var(--white);border-radius:var(--radius-lg);padding:1.25rem;border:1px solid #FFCDD2;text-align:center;box-shadow:var(--shadow-sm)">
+        <div style="font-size:1.5rem;color:var(--error);margin-bottom:0.25rem"><i class="fas fa-times-circle"></i></div>
+        <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-light);margin-bottom:0.25rem">Occupied</div>
+        <div style="font-weight:700;font-size:0.95rem;color:var(--dark)">3652 Country Pointe</div>
+        <div style="font-size:0.78rem;color:var(--text-light)">Palm Harbor, FL</div>
+        <span class="badge badge-rented" style="margin-top:0.5rem">Join Waitlist</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVAILABLE: 124 Washington -->
+<section class="section bg-white" id="124-washington">
+  <div class="container">
+    <div class="avail-card mb-6">
+      <div class="avail-card-header">
+        <div class="avail-card-img">
+          <img src="https://picsum.photos/seed/124wash-front/600/400" alt="124 Washington Place exterior" loading="lazy">
+        </div>
+        <div class="avail-card-meta">
+          <div>
+            <div style="display:flex;gap:0.5rem;margin-bottom:0.75rem;flex-wrap:wrap">
+              <span class="badge badge-available">Available June 1, 2026</span>
+              <span class="badge badge-short-term">Short-Term / Weekly</span>
+            </div>
+            <h2 style="margin-bottom:0.25rem;font-size:1.5rem">124 Washington Place</h2>
+            <div style="color:var(--text-light);margin-bottom:0.75rem"><i class="fas fa-map-marker-alt" style="color:var(--primary);margin-right:0.25rem"></i>State College, PA 16801</div>
+            <div style="display:flex;gap:1.5rem;font-size:0.875rem;color:var(--text-light)">
+              <span><i class="fas fa-bed" style="color:var(--secondary);margin-right:0.3rem"></i>3 Bedrooms</span>
+              <span><i class="fas fa-bath" style="color:var(--secondary);margin-right:0.3rem"></i>2 Bathrooms</span>
+              <span><i class="fas fa-couch" style="color:var(--secondary);margin-right:0.3rem"></i>Fully Furnished</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+            <a href="apply.html?property=124-washington&type=booking" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Request to Book</a>
+            <a href="properties/124-washington.html" class="btn btn-ghost"><i class="fas fa-info-circle"></i> Full Details</a>
+          </div>
+        </div>
+      </div>
+      <div class="avail-card-body">
+        <div>
+          <h3 style="margin-bottom:1.25rem;font-size:1.15rem">Availability Calendar — Short-Term / Weekly Bookings</h3>
+          <p style="font-size:0.875rem;color:var(--text-light);margin-bottom:1.25rem">Perfect for Penn State graduation, Parents Weekend, game days, and family visits. Book by the week (3-night minimum).</p>
+          <div class="calendar-wrapper" data-calendar data-available-from="2026-06-01">
+            <div class="calendar-header">
+              <h3 class="cal-month-title">Loading...</h3>
+              <div class="calendar-nav"><button class="cal-prev"><i class="fas fa-chevron-left"></i></button><button class="cal-next"><i class="fas fa-chevron-right"></i></button></div>
+            </div>
+            <div class="calendar-days-header"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+            <div class="calendar-grid"></div>
+            <div class="calendar-legend">
+              <div class="legend-item"><div class="legend-dot available"></div> Available</div>
+              <div class="legend-item"><div class="legend-dot unavailable"></div> Unavailable / Before June 1</div>
+              <div class="legend-item"><div class="legend-dot today"></div> Today</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h4 style="margin-bottom:1rem">Key Penn State Dates 2026–27</h4>
+          <div style="display:flex;flex-direction:column;gap:0.5rem">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0;border-bottom:1px solid var(--border);font-size:0.875rem">
+              <span><i class="fas fa-graduation-cap" style="color:var(--accent);margin-right:0.4rem"></i>Spring Commencement</span><span class="badge badge-rented">High Demand</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0;border-bottom:1px solid var(--border);font-size:0.875rem">
+              <span><i class="fas fa-football-ball" style="color:var(--accent);margin-right:0.4rem"></i>Home Football Games</span><span class="badge badge-rented">Very High</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0;border-bottom:1px solid var(--border);font-size:0.875rem">
+              <span><i class="fas fa-users" style="color:var(--accent);margin-right:0.4rem"></i>Parents Weekend</span><span class="badge badge-rented">Very High</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0;border-bottom:1px solid var(--border);font-size:0.875rem">
+              <span><i class="fas fa-home" style="color:var(--accent);margin-right:0.4rem"></i>Homecoming</span><span class="badge badge-upcoming">High</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0;font-size:0.875rem">
+              <span><i class="fas fa-heart" style="color:var(--accent);margin-right:0.4rem"></i>THON Weekend</span><span class="badge badge-upcoming">High</span>
+            </div>
+          </div>
+          <div class="notice-box info" style="margin-top:1rem">
+            <strong>Booking Process</strong>
+            Contact us with your desired dates. We confirm availability, send a booking agreement, and collect a deposit to secure your stay.
+          </div>
+          <a href="apply.html?property=124-washington&type=booking" class="btn btn-primary btn-full" style="margin-top:1rem"><i class="fas fa-calendar-check"></i> Request to Book</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVAILABLE: 3789 Palace Drive -->
+<section class="section" style="background:var(--bg)" id="3789-palace">
+  <div class="container">
+    <div class="avail-card mb-6">
+      <div class="avail-card-header">
+        <div class="avail-card-img">
+          <img src="https://picsum.photos/seed/3789-ext/600/400" alt="3789 Palace Drive exterior" loading="lazy">
+        </div>
+        <div class="avail-card-meta">
+          <div>
+            <div style="display:flex;gap:0.5rem;margin-bottom:0.75rem;flex-wrap:wrap">
+              <span class="badge badge-available">Available June 1, 2026</span>
+              <span class="badge badge-long-term">Annual Lease</span>
+            </div>
+            <h2 style="margin-bottom:0.25rem;font-size:1.5rem">3789 Palace Drive</h2>
+            <div style="color:var(--text-light);margin-bottom:0.75rem"><i class="fas fa-map-marker-alt" style="color:var(--primary);margin-right:0.25rem"></i>Palm Harbor, FL 34684</div>
+            <div style="display:flex;gap:1.5rem;font-size:0.875rem;color:var(--text-light)">
+              <span><i class="fas fa-bed" style="color:var(--secondary);margin-right:0.3rem"></i>3 Bedrooms</span>
+              <span><i class="fas fa-bath" style="color:var(--secondary);margin-right:0.3rem"></i>2 Bathrooms</span>
+              <span><i class="fas fa-swimming-pool" style="color:var(--secondary);margin-right:0.3rem"></i>Community Pool</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+            <a href="apply.html?property=3789-palace-drive" class="btn btn-primary"><i class="fas fa-file-alt"></i> Start Application</a>
+            <a href="properties/3789-palace-drive.html" class="btn btn-ghost"><i class="fas fa-info-circle"></i> Full Details</a>
+          </div>
+        </div>
+      </div>
+      <div class="avail-card-body">
+        <div>
+          <h3 style="margin-bottom:1.25rem;font-size:1.15rem">Availability Calendar — Annual Lease</h3>
+          <p style="font-size:0.875rem;color:var(--text-light);margin-bottom:1.25rem">Annual lease beginning June 1, 2026. Apply now to secure your move-in date.</p>
+          <div class="calendar-wrapper" data-calendar data-available-from="2026-06-01">
+            <div class="calendar-header">
+              <h3 class="cal-month-title">Loading...</h3>
+              <div class="calendar-nav"><button class="cal-prev"><i class="fas fa-chevron-left"></i></button><button class="cal-next"><i class="fas fa-chevron-right"></i></button></div>
+            </div>
+            <div class="calendar-days-header"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+            <div class="calendar-grid"></div>
+            <div class="calendar-legend">
+              <div class="legend-item"><div class="legend-dot available"></div> Available</div>
+              <div class="legend-item"><div class="legend-dot unavailable"></div> Before June 1</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h4 style="margin-bottom:1rem">Lease Details</h4>
+          <div class="info-card">
+            <div class="info-card-body">
+              <div class="info-row"><span class="info-label">Available From</span><span class="info-value" style="color:var(--success)">June 1, 2026</span></div>
+              <div class="info-row"><span class="info-label">Lease Type</span><span class="info-value">Annual (12 Months)</span></div>
+              <div class="info-row"><span class="info-label">Monthly Rent</span><span class="info-value">Contact for Pricing</span></div>
+              <div class="info-row"><span class="info-label">Security Deposit</span><span class="info-value">Contact for Details</span></div>
+              <div class="info-row"><span class="info-label">Pets / Smoking</span><span class="info-value"><span style="color:var(--error)">Not Permitted</span></span></div>
+              <div class="info-row"><span class="info-label">Payment</span><span class="info-value">Zelle / CashApp</span></div>
+            </div>
+          </div>
+          <div class="notice-box success" style="margin-top:1rem">
+            <strong>Apply Early!</strong>
+            Quality Palm Harbor homes rent quickly. Submit your application now to be first in line.
+          </div>
+          <a href="apply.html?property=3789-palace-drive" class="btn btn-primary btn-full" style="margin-top:1rem"><i class="fas fa-file-alt"></i> Apply Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OCCUPIED: 120 Washington -->
+<section class="section bg-white" id="120-washington">
+  <div class="container">
+    <h2 style="text-align:center;margin-bottom:2rem">Properties Currently Occupied — Join the Waiting List</h2>
+    <div class="grid-2">
+      <div class="property-card">
+        <div class="property-card-img"><img src="https://picsum.photos/seed/120wash/800/500" alt="120 Washington" loading="lazy"></div>
+        <div class="property-card-body">
+          <div style="display:flex;gap:0.5rem;margin-bottom:0.5rem"><span class="badge badge-rented">Occupied</span><span class="badge badge-long-term">Annual Lease</span></div>
+          <div class="property-card-location"><i class="fas fa-map-marker-alt"></i> State College, PA</div>
+          <h4 class="property-card-title">120 Washington Place</h4>
+          <div class="property-card-details"><div class="property-detail"><i class="fas fa-bed"></i> 4 Beds</div><div class="property-detail"><i class="fas fa-bath"></i> 3 Baths</div><div class="property-detail"><i class="fas fa-ruler-combined"></i> ~2,000 sqft</div></div>
+          <div class="notice-box info" style="margin:0.75rem 0 0">Ideal for faculty, professors, and graduate students with families.</div>
+          <form data-lead-form="120-washington-waitlist" style="margin-top:1rem;display:flex;gap:0.5rem">
+            <input type="email" name="email" placeholder="Your email for waitlist" required style="flex:1;padding:0.65rem 1rem;border:1.5px solid var(--border);border-radius:var(--radius-md);font-size:0.9rem">
+            <input type="hidden" name="property" value="120 Washington Place">
+            <button type="submit" class="btn btn-secondary btn-sm">Join Waitlist</button>
+          </form>
+        </div>
+      </div>
+      <div class="property-card">
+        <div class="property-card-img"><img src="https://picsum.photos/seed/3652country/800/500" alt="3652 Country Pointe" loading="lazy"></div>
+        <div class="property-card-body">
+          <div style="display:flex;gap:0.5rem;margin-bottom:0.5rem"><span class="badge badge-rented">Occupied</span><span class="badge badge-long-term">Annual Lease</span></div>
+          <div class="property-card-location"><i class="fas fa-map-marker-alt"></i> Palm Harbor, FL</div>
+          <h4 class="property-card-title">3652 Country Pointe Place</h4>
+          <div class="property-card-details"><div class="property-detail"><i class="fas fa-bed"></i> 3 Beds</div><div class="property-detail"><i class="fas fa-bath"></i> 2 Baths</div><div class="property-detail"><i class="fas fa-swimming-pool"></i> Pool</div></div>
+          <div class="notice-box info" style="margin:0.75rem 0 0">Annual lease — families and professionals welcome.</div>
+          <form data-lead-form="3652-country-waitlist" style="margin-top:1rem;display:flex;gap:0.5rem">
+            <input type="email" name="email" placeholder="Your email for waitlist" required style="flex:1;padding:0.65rem 1rem;border:1.5px solid var(--border);border-radius:var(--radius-md);font-size:0.9rem">
+            <input type="hidden" name="property" value="3652 Country Pointe Place">
+            <button type="submit" class="btn btn-secondary btn-sm">Join Waitlist</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Platform Links -->
+<section class="section-sm" style="background:var(--bg)">
+  <div class="container" style="text-align:center">
+    <h3 style="margin-bottom:1rem">Also Find Us On These Platforms</h3>
+    <p style="color:var(--text-light);margin-bottom:1.5rem">Our properties may also be listed on major rental platforms.</p>
+    <div class="platform-logos" style="justify-content:center">
+      <a href="#" class="platform-logo">Zillow</a>
+      <a href="#" class="platform-logo">Apartments.com</a>
+      <a href="#" class="platform-logo">Homes.com</a>
+      <a href="#" class="platform-logo">Realtor.com</a>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text-light);margin-top:1rem">Contacting us directly ensures the fastest response and no platform fees.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo-wrap"><img src="images/logo.png" alt="DLZ Properties" onerror="this.style.display='none'"><div><div class="brand-name">DLZ Properties</div><div class="brand-sub">LLC</div></div></div><p>Quality residential rentals in State College, Pennsylvania and Palm Harbor, Florida.</p></div>
+      <div class="footer-col"><h5>Properties</h5><ul><li><a href="pennsylvania.html">Pennsylvania</a></li><li><a href="florida.html">Florida</a></li><li><a href="properties/120-washington.html">120 Washington Pl</a></li><li><a href="properties/124-washington.html">124 Washington Pl</a></li><li><a href="properties/3652-country-pointe.html">3652 Country Pointe</a></li><li><a href="properties/3789-palace-drive.html">3789 Palace Drive</a></li></ul></div>
+      <div class="footer-col"><h5>Quick Links</h5><ul><li><a href="availability.html">Availability</a></li><li><a href="apply.html">Apply / Book</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="fair-housing.html">Fair Housing</a></li></ul></div>
+      <div class="footer-col"><h5>Contact</h5><div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@dlzproperties.com</span></div><div class="footer-contact-item"><i class="fas fa-phone"></i><span>[Your Phone]</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 DLZ Properties LLC. All rights reserved.</p><div class="footer-bottom-links"><a href="privacy.html">Privacy</a><a href="fair-housing.html">Fair Housing</a><a href="contact.html">Contact</a></div></div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

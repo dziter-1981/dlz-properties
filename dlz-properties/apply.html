@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply / Book Now | DLZ Properties LLC</title>
+  <meta name="description" content="Apply for a rental or book a short-term stay with DLZ Properties LLC. Annual leases in State College, PA and Palm Harbor, FL. Short-term bookings in State College.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .apply-layout { display: grid; grid-template-columns: 1fr 340px; gap: 2.5rem; align-items: start; }
+    .apply-sidebar { position: sticky; top: calc(var(--nav-height) + 1.5rem); }
+    .progress-bar { display: flex; align-items: center; gap: 0; margin-bottom: 2.5rem; }
+    .progress-step { flex: 1; text-align: center; position: relative; }
+    .progress-step-dot { width: 36px; height: 36px; border-radius: 50%; background: var(--bg); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; margin: 0 auto 0.4rem; font-size: 0.85rem; font-weight: 700; color: var(--text-light); position: relative; z-index: 1; }
+    .progress-step.active .progress-step-dot { background: var(--secondary); border-color: var(--secondary); color: var(--white); }
+    .progress-step.done .progress-step-dot { background: var(--success); border-color: var(--success); color: var(--white); }
+    .progress-step-label { font-size: 0.72rem; color: var(--text-light); }
+    .progress-step.active .progress-step-label { color: var(--secondary); font-weight: 600; }
+    .progress-line { flex: 1; height: 2px; background: var(--border); margin-top: -18px; position: relative; z-index: 0; }
+    .form-section { background: var(--white); border-radius: var(--radius-xl); border: 1px solid var(--border); padding: 2rem; margin-bottom: 1.5rem; box-shadow: var(--shadow-sm); }
+    .form-section-title { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
+    .form-section-title i { color: var(--accent); width: 20px; }
+    .form-section-title h3 { margin: 0; font-size: 1.15rem; }
+    .step-num { display: inline-flex; width: 28px; height: 28px; background: var(--secondary); color: var(--white); border-radius: 50%; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
+    @media (max-width: 900px) { .apply-layout { grid-template-columns: 1fr; } .apply-sidebar { position: static; } }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="DLZ Properties LLC" onerror="this.style.display='none'">
+      <div class="nav-logo-text"><div class="brand-name">DLZ Properties</div><div class="brand-sub">LLC</div></div>
+    </a>
+    <ul class="nav-links">
+      <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+      <li class="nav-item">
+        <a href="#" class="nav-link has-dropdown">Properties</a>
+        <div class="nav-dropdown">
+          <a href="pennsylvania.html"><i class="fas fa-map-marker-alt"></i> Pennsylvania</a>
+          <a href="florida.html"><i class="fas fa-map-marker-alt"></i> Florida</a>
+          <div class="nav-dropdown-divider"></div>
+          <a href="properties/120-washington.html"><i class="fas fa-home"></i> 120 Washington Pl, SC</a>
+          <a href="properties/124-washington.html"><i class="fas fa-home"></i> 124 Washington Pl, SC</a>
+          <a href="properties/3652-country-pointe.html"><i class="fas fa-home"></i> 3652 Country Pointe, PH</a>
+          <a href="properties/3789-palace-drive.html"><i class="fas fa-home"></i> 3789 Palace Drive, PH</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="availability.html" class="nav-link">Availability</a></li>
+      <li class="nav-item"><a href="apply.html" class="nav-link active">Apply / Book</a></li>
+      <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+      <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-cta"><a href="apply.html" class="btn btn-primary btn-sm">Apply Now</a></div>
+    <button class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-mobile" id="mobileNav">
+  <div class="nav-mobile-section"><h6>Navigation</h6>
+    <a href="index.html">Home</a><a href="availability.html">Availability</a>
+    <a href="apply.html">Apply / Book</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-mobile-section"><h6>Properties</h6>
+    <a href="pennsylvania.html">Pennsylvania</a><a href="florida.html">Florida</a>
+    <a href="properties/120-washington.html">120 Washington Pl</a><a href="properties/124-washington.html">124 Washington Pl</a>
+    <a href="properties/3652-country-pointe.html">3652 Country Pointe</a><a href="properties/3789-palace-drive.html">3789 Palace Drive</a>
+  </div>
+  <a href="apply.html" class="btn btn-primary">Apply Now</a>
+</div>
+
+<div class="page-hero page-top">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Apply / Book</span></div>
+    <h1>Apply for a Rental or Book a Stay</h1>
+    <p>Complete the form below to apply for an annual lease or request a short-term booking. We respond within 24 hours.</p>
+  </div>
+</div>
+
+<!-- Type Selector -->
+<section class="section-sm" style="background:var(--bg)">
+  <div class="container" style="max-width:900px">
+    <div class="grid-2" style="margin-bottom:2rem">
+      <div id="typeAnnual" class="feature-box" style="cursor:pointer;border:2px solid var(--secondary);background:rgba(30,52,114,0.04)" onclick="selectType('annual')">
+        <div class="feature-icon" style="background:rgba(30,52,114,0.1);color:var(--secondary)"><i class="fas fa-file-contract"></i></div>
+        <h4>Annual Lease Application</h4>
+        <p>For long-term rentals (12 months). Properties: 120 Washington Pl, 3652 Country Pointe, 3789 Palace Drive.</p>
+        <span class="badge badge-long-term">Annual Lease</span>
+      </div>
+      <div id="typeShortTerm" class="feature-box" style="cursor:pointer;border:2px solid var(--border)" onclick="selectType('shortterm')">
+        <div class="feature-icon"><i class="fas fa-calendar-week"></i></div>
+        <h4>Short-Term Booking</h4>
+        <p>Weekly stays at 124 Washington Place, State College PA. Ideal for events, graduation, Parents Weekend.</p>
+        <span class="badge badge-short-term">Short-Term / Weekly</span>
+      </div>
+    </div>
+
+    <!-- Application Form -->
+    <div id="applicationSuccess" class="d-none">
+      <div style="text-align:center;padding:3rem;background:var(--white);border-radius:var(--radius-xl);border:2px solid var(--success)">
+        <div style="font-size:3rem;color:var(--success);margin-bottom:1rem"><i class="fas fa-check-circle"></i></div>
+        <h2>Application Submitted!</h2>
+        <p>Thank you! We've received your application and will contact you within 24 hours at the email address you provided.</p>
+        <p>In the meantime, feel free to <a href="contact.html" style="color:var(--secondary)">contact us</a> with any questions.</p>
+        <a href="index.html" class="btn btn-secondary btn-lg" style="margin-top:1rem">Return to Home</a>
+      </div>
+    </div>
+
+    <div class="apply-layout">
+      <div>
+        <form id="applicationForm" novalidate>
+          <input type="hidden" name="application_type" id="appType" value="annual">
+
+          <!-- Property Selection -->
+          <div class="form-section">
+            <div class="form-section-title">
+              <span class="step-num">1</span>
+              <i class="fas fa-home"></i>
+              <h3>Property Selection</h3>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Property of Interest <span class="required">*</span></label>
+              <select name="property" id="propertySelect" class="form-control" required>
+                <option value="">Select a property...</option>
+                <optgroup label="Pennsylvania — Annual Lease">
+                  <option value="120 Washington Place, State College, PA">120 Washington Place, State College, PA</option>
+                </optgroup>
+                <optgroup label="Pennsylvania — Short-Term Booking">
+                  <option value="124 Washington Place, State College, PA (Short-Term)">124 Washington Place, State College, PA (Short-Term Booking)</option>
+                </optgroup>
+                <optgroup label="Florida — Annual Lease">
+                  <option value="3652 Country Pointe Place, Palm Harbor, FL">3652 Country Pointe Place, Palm Harbor, FL</option>
+                  <option value="3789 Palace Drive, Palm Harbor, FL">3789 Palace Drive, Palm Harbor, FL (Available June 1)</option>
+                </optgroup>
+              </select>
+              <div class="form-error">Please select a property.</div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Desired Move-In / Check-In Date <span class="required">*</span></label>
+                <input type="date" name="moveInDate" class="form-control" required>
+                <div class="form-error">Please provide a move-in date.</div>
+              </div>
+              <div class="form-group" id="checkOutGroup" style="display:none">
+                <label class="form-label">Desired Check-Out Date</label>
+                <input type="date" name="checkOutDate" class="form-control">
+              </div>
+              <div class="form-group" id="leaseLengthGroup">
+                <label class="form-label">Lease Length</label>
+                <select name="leaseLength" class="form-control">
+                  <option value="12">12 Months</option>
+                  <option value="other">Other (specify in notes)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Info -->
+          <div class="form-section">
+            <div class="form-section-title">
+              <span class="step-num">2</span>
+              <i class="fas fa-user"></i>
+              <h3>Personal Information</h3>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">First Name <span class="required">*</span></label>
+                <input type="text" name="firstName" class="form-control" placeholder="First name" required autocomplete="given-name">
+                <div class="form-error">First name is required.</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Last Name <span class="required">*</span></label>
+                <input type="text" name="lastName" class="form-control" placeholder="Last name" required autocomplete="family-name">
+                <div class="form-error">Last name is required.</div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Email Address <span class="required">*</span></label>
+                <input type="email" name="email" class="form-control" placeholder="your@email.com" required autocomplete="email">
+                <div class="form-error">Valid email is required.</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number <span class="required">*</span></label>
+                <input type="tel" name="phone" class="form-control" placeholder="(555) 555-5555" required autocomplete="tel">
+                <div class="form-error">Phone number is required.</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Current Address</label>
+              <input type="text" name="currentAddress" class="form-control" placeholder="Street, City, State, ZIP" autocomplete="street-address">
+            </div>
+          </div>
+
+          <!-- Occupancy -->
+          <div class="form-section">
+            <div class="form-section-title">
+              <span class="step-num">3</span>
+              <i class="fas fa-users"></i>
+              <h3>Occupancy Information</h3>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Number of Occupants <span class="required">*</span></label>
+                <select name="occupants" class="form-control" required>
+                  <option value="">Select...</option>
+                  <option value="1">1 Person</option>
+                  <option value="2">2 People</option>
+                  <option value="3">3 People</option>
+                  <option value="4">4 People</option>
+                  <option value="5">5 People</option>
+                  <option value="6+">6+ People</option>
+                </select>
+                <div class="form-error">Please select number of occupants.</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Adults / Children</label>
+                <input type="text" name="occupantsDetail" class="form-control" placeholder="e.g. 2 adults, 2 children">
+              </div>
+            </div>
+
+            <!-- No Smoking / No Pets Acknowledgment -->
+            <div class="notice-box warning" style="margin-bottom:1rem">
+              <strong><i class="fas fa-ban"></i> Important Policy Notice</strong>
+              All DLZ Properties are strict No Smoking and No Pets properties. Violations are grounds for lease termination and forfeiture of security deposit.
+            </div>
+            <label class="form-check">
+              <input type="checkbox" name="noSmoking" required>
+              <div class="form-check-text">
+                <strong>I confirm: No Smoking <span style="color:var(--error)">*</span></strong>
+                <small>I acknowledge that no smoking of any kind is permitted inside or on the premises.</small>
+              </div>
+            </label>
+            <label class="form-check">
+              <input type="checkbox" name="noPets" required>
+              <div class="form-check-text">
+                <strong>I confirm: No Pets <span style="color:var(--error)">*</span></strong>
+                <small>I acknowledge that no pets or animals are permitted on the premises.</small>
+              </div>
+            </label>
+          </div>
+
+          <!-- Employment (Annual Only) -->
+          <div class="form-section" id="employmentSection">
+            <div class="form-section-title">
+              <span class="step-num">4</span>
+              <i class="fas fa-briefcase"></i>
+              <h3>Employment & Income</h3>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Employer / Institution</label>
+                <input type="text" name="employer" class="form-control" placeholder="Penn State University, Company Name...">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Job Title / Role</label>
+                <input type="text" name="jobTitle" class="form-control" placeholder="Professor, Engineer, Graduate Student...">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Employment Status</label>
+                <select name="employmentStatus" class="form-control">
+                  <option value="">Select...</option>
+                  <option>Full-Time Employed</option>
+                  <option>Part-Time Employed</option>
+                  <option>Self-Employed</option>
+                  <option>Faculty / Academic</option>
+                  <option>Graduate Student / Stipend</option>
+                  <option>Retired</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Monthly Income (Approximate)</label>
+                <select name="monthlyIncome" class="form-control">
+                  <option value="">Select range...</option>
+                  <option>Under $3,000</option>
+                  <option>$3,000 – $5,000</option>
+                  <option>$5,000 – $7,500</option>
+                  <option>$7,500 – $10,000</option>
+                  <option>Over $10,000</option>
+                  <option>Prefer not to say</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rental History -->
+          <div class="form-section" id="rentalHistorySection">
+            <div class="form-section-title">
+              <span class="step-num">5</span>
+              <i class="fas fa-history"></i>
+              <h3>Rental History</h3>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Current / Previous Landlord Name</label>
+              <input type="text" name="prevLandlord" class="form-control" placeholder="Landlord or Property Manager name">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Landlord Phone / Email</label>
+                <input type="text" name="prevLandlordContact" class="form-control" placeholder="Phone or email">
+              </div>
+              <div class="form-group">
+                <label class="form-label">How Long at Current/Previous Address?</label>
+                <input type="text" name="prevLengthStay" class="form-control" placeholder="e.g. 2 years">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Reason for Moving</label>
+              <input type="text" name="reasonMoving" class="form-control" placeholder="Relocation, lease ending, seeking larger space...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Have you ever been evicted?</label>
+              <div style="display:flex;gap:1rem;margin-top:0.5rem">
+                <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer">
+                  <input type="radio" name="evicted" value="no" checked> <span>No</span>
+                </label>
+                <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer">
+                  <input type="radio" name="evicted" value="yes"> <span>Yes (please explain in notes)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Additional Info -->
+          <div class="form-section">
+            <div class="form-section-title">
+              <span class="step-num">6</span>
+              <i class="fas fa-comment-alt"></i>
+              <h3>Additional Information</h3>
+            </div>
+            <div class="form-group">
+              <label class="form-label">How did you hear about us?</label>
+              <select name="referral" class="form-control">
+                <option value="">Select...</option>
+                <option>Google Search</option>
+                <option>Zillow</option>
+                <option>Apartments.com</option>
+                <option>Realtor.com</option>
+                <option>Penn State / University Network</option>
+                <option>Friend or Family Referral</option>
+                <option>Social Media</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Additional Notes or Questions</label>
+              <textarea name="notes" class="form-control" rows="4" placeholder="Any additional information you'd like us to know, special requests, or questions..."></textarea>
+            </div>
+
+            <!-- Fair Housing Consent -->
+            <label class="form-check">
+              <input type="checkbox" name="fairHousingAck" required>
+              <div class="form-check-text">
+                <strong>Fair Housing Acknowledgment <span style="color:var(--error)">*</span></strong>
+                <small>I understand that DLZ Properties LLC complies with the Fair Housing Act and all applicable laws. I acknowledge that rental criteria are applied equally to all applicants. <a href="fair-housing.html" style="color:var(--secondary)">Read our Fair Housing notice.</a></small>
+              </div>
+            </label>
+            <label class="form-check">
+              <input type="checkbox" name="privacyAck" required>
+              <div class="form-check-text">
+                <strong>Privacy Policy <span style="color:var(--error)">*</span></strong>
+                <small>I consent to DLZ Properties LLC collecting and storing my application information for rental processing purposes. <a href="privacy.html" style="color:var(--secondary)">View Privacy Policy.</a></small>
+              </div>
+            </label>
+            <label class="form-check">
+              <input type="checkbox" name="screeningAck" required>
+              <div class="form-check-text">
+                <strong>Screening Authorization <span style="color:var(--error)">*</span></strong>
+                <small>I authorize DLZ Properties LLC to conduct a credit check and background screening as part of the application process.</small>
+              </div>
+            </label>
+          </div>
+
+          <!-- Payment Methods Info -->
+          <div class="form-section">
+            <div class="form-section-title">
+              <span class="step-num">7</span>
+              <i class="fas fa-dollar-sign"></i>
+              <h3>Payment Methods</h3>
+            </div>
+            <p style="font-size:0.9rem;color:var(--text-light);margin-bottom:1.25rem">DLZ Properties LLC accepts the following payment methods for security deposits, application fees, and rent:</p>
+            <div class="grid-2">
+              <div class="payment-method">
+                <div class="payment-icon">💸</div>
+                <h4>Zelle</h4>
+                <p>Fast, free, and direct bank-to-bank transfers.</p>
+                <div class="payment-handle">[Your Zelle Contact]</div>
+              </div>
+              <div class="payment-method">
+                <div class="payment-icon">💚</div>
+                <h4>CashApp</h4>
+                <p>Quick and easy digital payments.</p>
+                <div class="payment-handle">[Your $CashTag]</div>
+              </div>
+            </div>
+            <div class="notice-box info" style="margin-top:1rem">
+              <strong>Payment Process</strong>
+              Payment details and amounts will be confirmed after your application is reviewed and approved. Do not send any payment until you receive written confirmation from us.
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg" style="font-size:1.1rem">
+            <i class="fas fa-paper-plane"></i> Submit Application
+          </button>
+          <p style="font-size:0.78rem;color:var(--text-light);text-align:center;margin-top:0.75rem">
+            We will respond within 24 hours. Your information is kept confidential.
+          </p>
+        </form>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="apply-sidebar">
+        <div class="info-card mb-4">
+          <div class="info-card-header" style="background:var(--primary)"><i class="fas fa-clock"></i><h4>What Happens Next?</h4></div>
+          <div class="info-card-body">
+            <div style="display:flex;flex-direction:column;gap:1rem">
+              <div style="display:flex;gap:0.75rem;align-items:flex-start">
+                <div style="width:24px;height:24px;background:var(--secondary);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;flex-shrink:0">1</div>
+                <div><strong style="display:block;font-size:0.875rem">We Review</strong><span style="font-size:0.8rem;color:var(--text-light)">Within 24 hours of submission</span></div>
+              </div>
+              <div style="display:flex;gap:0.75rem;align-items:flex-start">
+                <div style="width:24px;height:24px;background:var(--secondary);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;flex-shrink:0">2</div>
+                <div><strong style="display:block;font-size:0.875rem">We Contact You</strong><span style="font-size:0.8rem;color:var(--text-light)">To confirm details and schedule a showing</span></div>
+              </div>
+              <div style="display:flex;gap:0.75rem;align-items:flex-start">
+                <div style="width:24px;height:24px;background:var(--secondary);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;flex-shrink:0">3</div>
+                <div><strong style="display:block;font-size:0.875rem">Screening</strong><span style="font-size:0.8rem;color:var(--text-light)">Credit and background check</span></div>
+              </div>
+              <div style="display:flex;gap:0.75rem;align-items:flex-start">
+                <div style="width:24px;height:24px;background:var(--success);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;flex-shrink:0">4</div>
+                <div><strong style="display:block;font-size:0.875rem">Lease / Booking Agreement</strong><span style="font-size:0.8rem;color:var(--text-light)">Sign and secure your home</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card mb-4">
+          <div class="info-card-header"><i class="fas fa-home"></i><h4>Available Properties</h4></div>
+          <div class="info-card-body">
+            <a href="properties/124-washington.html" style="display:flex;align-items:center;gap:0.75rem;padding:0.75rem 0;border-bottom:1px solid var(--border);text-decoration:none">
+              <img src="https://picsum.photos/seed/124wash/100/70" style="width:60px;height:44px;object-fit:cover;border-radius:6px" alt="">
+              <div><div style="font-weight:600;font-size:0.875rem;color:var(--dark)">124 Washington Pl</div><div style="font-size:0.75rem;color:var(--success)"><i class="fas fa-circle" style="font-size:0.5rem"></i> Available June 1 · Short-Term</div></div>
+            </a>
+            <a href="properties/3789-palace-drive.html" style="display:flex;align-items:center;gap:0.75rem;padding:0.75rem 0;text-decoration:none">
+              <img src="https://picsum.photos/seed/3789palace/100/70" style="width:60px;height:44px;object-fit:cover;border-radius:6px" alt="">
+              <div><div style="font-weight:600;font-size:0.875rem;color:var(--dark)">3789 Palace Drive</div><div style="font-size:0.75rem;color:var(--success)"><i class="fas fa-circle" style="font-size:0.5rem"></i> Available June 1 · Annual Lease</div></div>
+            </a>
+          </div>
+        </div>
+
+        <div class="info-card mb-4">
+          <div class="info-card-header"><i class="fas fa-question-circle"></i><h4>Questions?</h4></div>
+          <div class="info-card-body">
+            <p style="font-size:0.875rem;margin-bottom:1rem">Contact us directly before or after submitting your application.</p>
+            <a href="contact.html" class="btn btn-secondary btn-full btn-sm"><i class="fas fa-envelope"></i> Send a Message</a>
+          </div>
+        </div>
+
+        <div class="fair-housing-notice">
+          <div class="fair-housing-badge"><div class="fh-top">EQUAL</div><div class="fh-main">⌂</div><div class="fh-top">HOUSING</div></div>
+          <div class="fair-housing-text"><strong>Equal Housing Opportunity</strong>We do not discriminate based on race, color, religion, sex, national origin, disability, familial status, or any other protected class.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo-wrap"><img src="images/logo.png" alt="DLZ Properties" onerror="this.style.display='none'"><div><div class="brand-name">DLZ Properties</div><div class="brand-sub">LLC</div></div></div><p>Quality residential rentals in State College, PA and Palm Harbor, FL.</p></div>
+      <div class="footer-col"><h5>Properties</h5><ul><li><a href="pennsylvania.html">Pennsylvania</a></li><li><a href="florida.html">Florida</a></li><li><a href="properties/120-washington.html">120 Washington Pl</a></li><li><a href="properties/124-washington.html">124 Washington Pl</a></li><li><a href="properties/3652-country-pointe.html">3652 Country Pointe</a></li><li><a href="properties/3789-palace-drive.html">3789 Palace Drive</a></li></ul></div>
+      <div class="footer-col"><h5>Quick Links</h5><ul><li><a href="availability.html">Availability</a></li><li><a href="apply.html">Apply / Book</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="fair-housing.html">Fair Housing</a></li></ul></div>
+      <div class="footer-col"><h5>Contact</h5><div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@dlzproperties.com</span></div><div class="footer-contact-item"><i class="fas fa-phone"></i><span>[Your Phone]</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 DLZ Properties LLC. All rights reserved.</p><div class="footer-bottom-links"><a href="privacy.html">Privacy</a><a href="fair-housing.html">Fair Housing</a><a href="contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function selectType(type) {
+  const annualBtn = document.getElementById('typeAnnual');
+  const shortTermBtn = document.getElementById('typeShortTerm');
+  const appType = document.getElementById('appType');
+  const checkOutGroup = document.getElementById('checkOutGroup');
+  const leaseLengthGroup = document.getElementById('leaseLengthGroup');
+  const employmentSection = document.getElementById('employmentSection');
+  const rentalHistorySection = document.getElementById('rentalHistorySection');
+
+  if (type === 'annual') {
+    annualBtn.style.borderColor = 'var(--secondary)';
+    annualBtn.style.background = 'rgba(30,52,114,0.04)';
+    shortTermBtn.style.borderColor = 'var(--border)';
+    shortTermBtn.style.background = 'var(--white)';
+    appType.value = 'annual';
+    checkOutGroup.style.display = 'none';
+    leaseLengthGroup.style.display = '';
+    employmentSection.style.display = '';
+    rentalHistorySection.style.display = '';
+  } else {
+    shortTermBtn.style.borderColor = 'var(--primary)';
+    shortTermBtn.style.background = 'rgba(139,28,44,0.04)';
+    annualBtn.style.borderColor = 'var(--border)';
+    annualBtn.style.background = 'var(--white)';
+    appType.value = 'short-term';
+    checkOutGroup.style.display = '';
+    leaseLengthGroup.style.display = 'none';
+    employmentSection.style.display = 'none';
+    rentalHistorySection.style.display = 'none';
+    // Pre-select 124 Washington
+    document.getElementById('propertySelect').value = '124 Washington Place, State College, PA (Short-Term Booking)';
+  }
+}
+
+// Pre-select from URL params
+const params = new URLSearchParams(window.location.search);
+if (params.get('type') === 'booking' || params.get('type') === 'shortterm') {
+  selectType('shortterm');
+}
+const propParam = params.get('property');
+if (propParam) {
+  const sel = document.getElementById('propertySelect');
+  for (let opt of sel.options) {
+    if (opt.value.toLowerCase().includes(propParam.replace(/-/g,' '))) {
+      sel.value = opt.value; break;
+    }
+  }
+}
+</script>
+</body>
+</html>

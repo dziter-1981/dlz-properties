@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(where npx:*)",
+      "Bash(where node:*)",
+      "Bash(where python:*)",
+      "Bash(where python3:*)",
+      "Bash(where npm:*)",
+      "Read(//c/Users/don/AppData/Local/claude-cli-nodejs/**)",
+      "Read(//c/Users/don/**)",
+      "Bash(cmd /c \"dir /s /b C:\\\\Users\\\\don\\\\AppData\\\\Local\\\\AnthropicClaude\\\\*.exe 2>nul\")",
+      "Read(//c/Program Files/nodejs/**)",
+      "Read(//c/Program Files \\(x86\\)/**)",
+      "mcp__Claude_Preview__preview_start"
+    ]
+  }
+}

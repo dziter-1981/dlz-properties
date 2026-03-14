@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Florida Properties – Palm Harbor Rentals | DLZ Properties LLC</title>
+  <meta name="description" content="Quality residential rentals in Palm Harbor, Florida. Annual leases in beautiful neighborhoods near Gulf beaches, great schools, and shopping.">
+  <meta name="keywords" content="Palm Harbor residential rentals, Palm Harbor FL homes for rent, Pinellas County rental homes, Country Pointe Palm Harbor, Palace Drive Palm Harbor">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .fl-highlight { background: linear-gradient(135deg, var(--secondary-dark), var(--secondary)); color: var(--white); border-radius: var(--radius-xl); padding: 2.5rem; }
+    .fl-highlight h3 { color: var(--white); }
+    .fl-highlight p { color: rgba(255,255,255,0.8); }
+    .nearby-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid var(--border); font-size: 0.875rem; }
+    .nearby-item:last-child { border-bottom: none; }
+    .nearby-item i { color: var(--accent); width: 18px; }
+    .comparison-table { width: 100%; border-collapse: collapse; }
+    .comparison-table th { background: var(--secondary); color: var(--white); padding: 0.9rem 1.25rem; font-weight: 600; font-size: 0.875rem; text-align: left; }
+    .comparison-table td { padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--border); font-size: 0.875rem; }
+    .comparison-table td:first-child { font-weight: 600; color: var(--dark); }
+    .comparison-table tr:hover td { background: var(--bg); }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="DLZ Properties LLC" onerror="this.style.display='none'">
+      <div class="nav-logo-text"><div class="brand-name">DLZ Properties</div><div class="brand-sub">LLC</div></div>
+    </a>
+    <ul class="nav-links">
+      <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+      <li class="nav-item">
+        <a href="#" class="nav-link has-dropdown active">Properties</a>
+        <div class="nav-dropdown">
+          <a href="pennsylvania.html"><i class="fas fa-map-marker-alt"></i> Pennsylvania</a>
+          <a href="florida.html"><i class="fas fa-map-marker-alt"></i> Florida</a>
+          <div class="nav-dropdown-divider"></div>
+          <a href="properties/120-washington.html"><i class="fas fa-home"></i> 120 Washington Pl, SC</a>
+          <a href="properties/124-washington.html"><i class="fas fa-home"></i> 124 Washington Pl, SC</a>
+          <a href="properties/3652-country-pointe.html"><i class="fas fa-home"></i> 3652 Country Pointe, PH</a>
+          <a href="properties/3789-palace-drive.html"><i class="fas fa-home"></i> 3789 Palace Drive, PH</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="availability.html" class="nav-link">Availability</a></li>
+      <li class="nav-item"><a href="apply.html" class="nav-link">Apply / Book</a></li>
+      <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+      <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-cta"><a href="apply.html" class="btn btn-primary btn-sm">Apply Now</a></div>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-mobile" id="mobileNav">
+  <div class="nav-mobile-section"><h6>Navigation</h6>
+    <a href="index.html">Home</a><a href="availability.html">Availability</a>
+    <a href="apply.html">Apply / Book</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-mobile-section"><h6>Properties</h6>
+    <a href="pennsylvania.html">Pennsylvania Properties</a><a href="florida.html">Florida Properties</a>
+    <a href="properties/120-washington.html">120 Washington Pl, SC</a>
+    <a href="properties/124-washington.html">124 Washington Pl, SC</a>
+    <a href="properties/3652-country-pointe.html">3652 Country Pointe, PH</a>
+    <a href="properties/3789-palace-drive.html">3789 Palace Drive, PH</a>
+  </div>
+  <a href="apply.html" class="btn btn-primary">Apply / Book Now</a>
+</div>
+
+<!-- ── Page Hero ── -->
+<div class="page-hero page-top" style="background:linear-gradient(135deg,#0D3B5E 0%,var(--secondary) 50%,#1A6B8A 100%)">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Florida Properties</span></div>
+    <h1>Florida Properties</h1>
+    <p>Beautiful residential homes in Palm Harbor — one of Florida's most desirable communities.</p>
+  </div>
+</div>
+
+<!-- ── Location Overview ── -->
+<section class="section">
+  <div class="container">
+    <div class="grid-2" style="gap:3rem;align-items:start">
+      <div>
+        <div class="eyebrow" style="display:inline-block;font-size:0.8rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem">Palm Harbor, FL</div>
+        <h2>Florida Living at Its Best</h2>
+        <p>Palm Harbor is consistently ranked among Florida's best places to live — a vibrant community in Pinellas County offering beautiful neighborhoods, top-rated schools, and easy access to the Gulf of Mexico beaches. Our two properties are in established residential communities, offering the perfect combination of comfort, privacy, and convenience.</p>
+        <p>Both Palm Harbor homes are available for annual leases, offering families and professionals the stability of a quality long-term rental with the amenities that make Florida living exceptional: community pools, beautiful landscaping, and warm weather year-round.</p>
+
+        <div class="notice-box info mt-6">
+          <strong><i class="fas fa-sun"></i> Available June 1, 2026</strong>
+          3789 Palace Drive will be available for lease beginning June 1, 2026. Apply early — quality Palm Harbor homes rent quickly.
+        </div>
+
+        <div style="margin-top:1.5rem">
+          <a href="properties/3789-palace-drive.html" class="btn btn-primary"><i class="fas fa-file-alt"></i> Apply for Palace Drive</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="location-card mb-4" style="background:var(--white);border-radius:var(--radius-lg);padding:1.5rem;border:1px solid var(--border)">
+          <h4 style="font-family:var(--font-heading);margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem"><i class="fas fa-map-pin" style="color:var(--accent)"></i> Palm Harbor Highlights</h4>
+          <div class="nearby-item"><i class="fas fa-water"></i> <span>Minutes to Caladesi Island & Honeymoon Island beaches</span></div>
+          <div class="nearby-item"><i class="fas fa-graduation-cap"></i> <span>Top-rated Pinellas County schools</span></div>
+          <div class="nearby-item"><i class="fas fa-shopping-cart"></i> <span>Close to Publix, Target, and Westfield Countryside Mall</span></div>
+          <div class="nearby-item"><i class="fas fa-plane"></i> <span>30 minutes to Tampa International Airport</span></div>
+          <div class="nearby-item"><i class="fas fa-hospital"></i> <span>BayCare hospitals and medical facilities nearby</span></div>
+          <div class="nearby-item"><i class="fas fa-golf-ball"></i> <span>Multiple golf courses and recreation centers</span></div>
+          <div class="nearby-item"><i class="fas fa-city"></i> <span>Easy access to Tampa, Clearwater & St. Pete</span></div>
+        </div>
+
+        <div class="fl-highlight">
+          <h3><i class="fas fa-sun" style="color:var(--accent)"></i> Year-Round Sunshine</h3>
+          <p>Enjoy Florida's warm climate, beautiful outdoor spaces, and vibrant community life. Palm Harbor offers the perfect blend of suburban tranquility and coastal Florida living.</p>
+          <a href="availability.html" class="btn btn-accent mt-4" style="margin-top:1rem"><i class="fas fa-calendar"></i> Check Availability</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Properties ── -->
+<section class="section" style="background:var(--bg)">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Florida Properties</div>
+      <h2>Two Homes in Palm Harbor</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="grid-2">
+      <!-- 3652 Country Pointe -->
+      <div class="property-card">
+        <div class="property-card-img" style="height:280px">
+          <img src="https://picsum.photos/seed/3652-ext/900/600" alt="3652 Country Pointe Place Palm Harbor exterior" loading="lazy">
+          <div class="property-card-badges">
+            <span class="badge badge-rented">Currently Occupied</span>
+            <span class="badge badge-long-term">Annual Lease</span>
+          </div>
+        </div>
+        <div class="property-card-body">
+          <div class="property-card-location"><i class="fas fa-map-marker-alt"></i> Palm Harbor, FL</div>
+          <h3 class="property-card-title" style="font-size:1.3rem">3652 Country Pointe Place</h3>
+          <p style="font-size:0.875rem;margin-bottom:1rem">A beautiful 3-bedroom home in the established Country Pointe community. Features updated kitchen, open floor plan, community pool access, and a lovely backyard — perfect for Florida living.</p>
+          <div class="property-card-details">
+            <div class="property-detail"><i class="fas fa-bed"></i> 3 Bedrooms</div>
+            <div class="property-detail"><i class="fas fa-bath"></i> 2 Bathrooms</div>
+            <div class="property-detail"><i class="fas fa-swimming-pool"></i> Community Pool</div>
+          </div>
+          <div class="amenities-grid" style="margin:1rem 0">
+            <div class="amenity-item"><i class="fas fa-swimming-pool"></i> Community Pool</div>
+            <div class="amenity-item"><i class="fas fa-snowflake"></i> Central A/C</div>
+            <div class="amenity-item"><i class="fas fa-car"></i> 2-Car Garage</div>
+            <div class="amenity-item"><i class="fas fa-leaf"></i> Backyard</div>
+          </div>
+          <div class="property-card-price">
+            <div class="price-tag">Contact for Pricing <span style="font-size:0.75rem">/ month</span></div>
+            <a href="properties/3652-country-pointe.html" class="btn btn-secondary">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3789 Palace Drive -->
+      <div class="property-card">
+        <div class="property-card-img" style="height:280px">
+          <img src="https://picsum.photos/seed/3789-ext/900/600" alt="3789 Palace Drive Palm Harbor exterior" loading="lazy">
+          <div class="property-card-badges">
+            <span class="badge badge-available">Available June 1, 2026</span>
+            <span class="badge badge-long-term">Annual Lease</span>
+          </div>
+        </div>
+        <div class="property-card-body">
+          <div class="property-card-location"><i class="fas fa-map-marker-alt"></i> Palm Harbor, FL</div>
+          <h3 class="property-card-title" style="font-size:1.3rem">3789 Palace Drive</h3>
+          <p style="font-size:0.875rem;margin-bottom:1rem">A stunning 3-bedroom home on Palace Drive in Palm Harbor. Beautifully maintained with modern updates, community amenities, and a wonderful backyard. Available June 1, 2026 — apply today.</p>
+          <div class="property-card-details">
+            <div class="property-detail"><i class="fas fa-bed"></i> 3 Bedrooms</div>
+            <div class="property-detail"><i class="fas fa-bath"></i> 2 Bathrooms</div>
+            <div class="property-detail"><i class="fas fa-swimming-pool"></i> Community Pool</div>
+          </div>
+          <div class="amenities-grid" style="margin:1rem 0">
+            <div class="amenity-item"><i class="fas fa-swimming-pool"></i> Community Pool</div>
+            <div class="amenity-item"><i class="fas fa-snowflake"></i> Central A/C</div>
+            <div class="amenity-item"><i class="fas fa-car"></i> 2-Car Garage</div>
+            <div class="amenity-item"><i class="fas fa-sun"></i> Outdoor Patio</div>
+          </div>
+          <div class="property-card-price">
+            <div class="price-tag">Contact for Pricing <span style="font-size:0.75rem">/ month</span></div>
+            <a href="properties/3789-palace-drive.html" class="btn btn-primary">Apply Now</a>
+          </div>
+          <div class="notice-box success" style="margin-top:1rem">
+            <strong><i class="fas fa-check-circle"></i> Available June 1, 2026</strong>
+            Submit your application now to secure this home before it's listed publicly.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparison -->
+    <div style="margin-top:3rem">
+      <h3 style="text-align:center;margin-bottom:1.5rem">Property Comparison</h3>
+      <div style="overflow-x:auto">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>3652 Country Pointe Place</th>
+              <th>3789 Palace Drive</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Rental Type</td><td>Annual Lease (12 months)</td><td>Annual Lease (12 months)</td></tr>
+            <tr><td>Bedrooms</td><td>3</td><td>3</td></tr>
+            <tr><td>Bathrooms</td><td>2</td><td>2</td></tr>
+            <tr><td>Garage</td><td>2-Car Garage</td><td>2-Car Garage</td></tr>
+            <tr><td>Community Pool</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Pets Allowed</td><td>No</td><td>No</td></tr>
+            <tr><td>Smoking</td><td>No Smoking</td><td>No Smoking</td></tr>
+            <tr><td>Availability</td><td>Contact for Next Opening</td><td>June 1, 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Rental Criteria ── -->
+<section class="section bg-white">
+  <div class="container" style="max-width:800px">
+    <div class="section-header">
+      <div class="eyebrow">Rental Requirements</div>
+      <h2>Florida Rental Criteria</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="grid-2">
+      <div class="info-card">
+        <div class="info-card-header"><i class="fas fa-clipboard-check"></i><h4>Application Requirements</h4></div>
+        <div class="info-card-body">
+          <div class="info-row"><span class="info-label">Credit Check</span><span class="info-value">Required</span></div>
+          <div class="info-row"><span class="info-label">Background Check</span><span class="info-value">Required</span></div>
+          <div class="info-row"><span class="info-label">Income Verification</span><span class="info-value">2.5–3x Monthly Rent</span></div>
+          <div class="info-row"><span class="info-label">Rental History</span><span class="info-value">2–3 References</span></div>
+          <div class="info-row"><span class="info-label">Application Fee</span><span class="info-value">Contact for Details</span></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-header"><i class="fas fa-file-contract"></i><h4>Lease Terms</h4></div>
+        <div class="info-card-body">
+          <div class="info-row"><span class="info-label">Lease Length</span><span class="info-value">12 Months</span></div>
+          <div class="info-row"><span class="info-label">Security Deposit</span><span class="info-value">Contact for Details</span></div>
+          <div class="info-row"><span class="info-label">Pets</span><span class="info-value">Not Permitted</span></div>
+          <div class="info-row"><span class="info-label">Smoking</span><span class="info-value">Not Permitted</span></div>
+          <div class="info-row"><span class="info-label">Payment Methods</span><span class="info-value">Zelle / CashApp</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem">
+      <a href="apply.html" class="btn btn-primary btn-lg"><i class="fas fa-file-alt"></i> Submit Application</a>
+      <a href="contact.html" class="btn btn-ghost btn-lg" style="margin-left:1rem"><i class="fas fa-question-circle"></i> Ask a Question</a>
+    </div>
+  </div>
+</section>
+
+<!-- Lead Capture -->
+<section class="section-sm" style="background:var(--bg)">
+  <div class="container" style="max-width:700px">
+    <div class="lead-capture">
+      <h2>Get Notified When Available</h2>
+      <p>Join our waiting list for Florida properties and be first to hear when a home opens up.</p>
+      <form class="lead-form" data-lead-form="fl-waitlist">
+        <input type="text" name="name" placeholder="Your name">
+        <input type="email" name="email" placeholder="Email address" required>
+        <input type="hidden" name="region" value="Florida">
+        <button type="submit" class="btn btn-accent">Join Waitlist</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-wrap"><img src="images/logo.png" alt="DLZ Properties" onerror="this.style.display='none'"><div><div class="brand-name">DLZ Properties</div><div class="brand-sub">LLC</div></div></div>
+        <p>Quality residential rentals in State College, Pennsylvania and Palm Harbor, Florida.</p>
+      </div>
+      <div class="footer-col"><h5>Properties</h5><ul>
+        <li><a href="pennsylvania.html">Pennsylvania Properties</a></li><li><a href="florida.html">Florida Properties</a></li>
+        <li><a href="properties/120-washington.html">120 Washington Pl, SC</a></li><li><a href="properties/124-washington.html">124 Washington Pl, SC</a></li>
+        <li><a href="properties/3652-country-pointe.html">3652 Country Pointe, PH</a></li><li><a href="properties/3789-palace-drive.html">3789 Palace Dr, PH</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Quick Links</h5><ul>
+        <li><a href="availability.html">Availability</a></li><li><a href="apply.html">Apply / Book</a></li>
+        <li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li><li><a href="fair-housing.html">Fair Housing</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Contact</h5>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@dlzproperties.com</span></div>
+        <div class="footer-contact-item"><i class="fas fa-phone"></i><span>[Your Phone Number]</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 DLZ Properties LLC. All rights reserved.</p>
+      <div class="footer-bottom-links"><a href="privacy.html">Privacy</a><a href="fair-housing.html">Fair Housing</a><a href="contact.html">Contact</a></div>
+    </div>
+  </div>
+</footer>
+
+<div id="lightbox" class="lightbox"><button class="lightbox-close" id="lightboxClose"><i class="fas fa-times"></i></button><button class="lightbox-prev" id="lightboxPrev"><i class="fas fa-chevron-left"></i></button><img src="" alt="" class="lightbox-img" id="lightboxImg"><button class="lightbox-next" id="lightboxNext"><i class="fas fa-chevron-right"></i></button><div class="lightbox-caption" id="lightboxCaption"></div></div>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pennsylvania Properties – State College Rentals | DLZ Properties LLC</title>
+  <meta name="description" content="Quality rental homes in State College, Pennsylvania. Faculty housing, graduate student rentals, and short-term stays near Penn State University.">
+  <meta name="keywords" content="State College PA rentals, faculty housing Penn State, graduate student housing State College, Washington Place State College rental">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .pa-hero { background-image: url('https://picsum.photos/seed/statecollege/1600/700'); }
+    .map-section { background: var(--bg); }
+    .location-card { background: var(--white); border-radius: var(--radius-lg); padding: 1.5rem; border: 1px solid var(--border); }
+    .location-card h4 { margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+    .location-card h4 i { color: var(--accent); }
+    .local-highlight { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.5rem; font-size: 0.875rem; }
+    .local-highlight i { color: var(--secondary); margin-top: 2px; width: 14px; }
+    .comparison-table { width: 100%; border-collapse: collapse; }
+    .comparison-table th, .comparison-table td { padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--border); text-align: left; }
+    .comparison-table th { background: var(--secondary); color: var(--white); font-weight: 600; font-size: 0.875rem; }
+    .comparison-table tr:hover td { background: var(--bg); }
+    .comparison-table td:first-child { font-weight: 600; color: var(--dark); }
+    .semester-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    .semester-table th { background: var(--primary); color: var(--white); padding: 0.75rem 1rem; font-size: 0.875rem; text-align: left; }
+    .semester-table td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); font-size: 0.875rem; }
+    .semester-table tr:hover td { background: var(--bg); }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <img src="images/logo.png" alt="DLZ Properties LLC" onerror="this.style.display='none'">
+      <div class="nav-logo-text"><div class="brand-name">DLZ Properties</div><div class="brand-sub">LLC</div></div>
+    </a>
+    <ul class="nav-links">
+      <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+      <li class="nav-item">
+        <a href="#" class="nav-link has-dropdown active">Properties</a>
+        <div class="nav-dropdown">
+          <a href="pennsylvania.html"><i class="fas fa-map-marker-alt"></i> Pennsylvania</a>
+          <a href="florida.html"><i class="fas fa-map-marker-alt"></i> Florida</a>
+          <div class="nav-dropdown-divider"></div>
+          <a href="properties/120-washington.html"><i class="fas fa-home"></i> 120 Washington Pl, SC</a>
+          <a href="properties/124-washington.html"><i class="fas fa-home"></i> 124 Washington Pl, SC</a>
+          <a href="properties/3652-country-pointe.html"><i class="fas fa-home"></i> 3652 Country Pointe, PH</a>
+          <a href="properties/3789-palace-drive.html"><i class="fas fa-home"></i> 3789 Palace Drive, PH</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="availability.html" class="nav-link">Availability</a></li>
+      <li class="nav-item"><a href="apply.html" class="nav-link">Apply / Book</a></li>
+      <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+      <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-cta"><a href="apply.html" class="btn btn-primary btn-sm">Apply Now</a></div>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-mobile" id="mobileNav">
+  <div class="nav-mobile-section"><h6>Navigation</h6>
+    <a href="index.html">Home</a><a href="availability.html">Availability</a>
+    <a href="apply.html">Apply / Book</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-mobile-section"><h6>Properties</h6>
+    <a href="pennsylvania.html">Pennsylvania Properties</a><a href="florida.html">Florida Properties</a>
+    <a href="properties/120-washington.html">120 Washington Pl, State College</a>
+    <a href="properties/124-washington.html">124 Washington Pl, State College</a>
+    <a href="properties/3652-country-pointe.html">3652 Country Pointe, Palm Harbor</a>
+    <a href="properties/3789-palace-drive.html">3789 Palace Drive, Palm Harbor</a>
+  </div>
+  <a href="apply.html" class="btn btn-primary">Apply / Book Now</a>
+</div>
+
+<!-- ── Page Hero ── -->
+<div class="page-hero page-top">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> <span>/</span> <span>Pennsylvania Properties</span>
+    </div>
+    <h1>Pennsylvania Properties</h1>
+    <p>Quality rentals in the heart of State College — steps from Penn State University.</p>
+  </div>
+</div>
+
+<!-- ── Location Overview ── -->
+<section class="section">
+  <div class="container">
+    <div class="grid-2" style="gap:3rem;align-items:start">
+      <div>
+        <div class="eyebrow" style="display:inline-block;font-size:0.8rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem">State College, PA</div>
+        <h2>Home of Penn State University</h2>
+        <p>State College is one of Pennsylvania's most vibrant communities — a college town with big-city amenities, nationally ranked schools, and a welcoming community. Both of our properties are located on <strong>Washington Place</strong>, placing residents within easy walking distance of the Penn State campus, downtown restaurants, shops, and cultural events.</p>
+        <p>Our Pennsylvania properties serve two distinct needs: a spacious long-term home ideal for faculty, visiting professors, and graduate student families, and a beautifully appointed short-term stay property perfect for graduation weekends, sporting events, and family visits.</p>
+
+        <div class="notice-box info mt-6">
+          <strong><i class="fas fa-graduation-cap"></i> Ideal for Penn State Faculty & Professionals</strong>
+          120 Washington Place is specifically designed for faculty, visiting professionals, and graduate students with families seeking a quality annual lease in a prestigious neighborhood.
+        </div>
+      </div>
+      <div>
+        <div class="location-card mb-4">
+          <h4><i class="fas fa-map-marker-alt"></i> Washington Place Neighborhood</h4>
+          <div class="local-highlight"><i class="fas fa-university"></i> <span>0.5 miles to Penn State Main Campus</span></div>
+          <div class="local-highlight"><i class="fas fa-utensils"></i> <span>Walking distance to downtown State College restaurants</span></div>
+          <div class="local-highlight"><i class="fas fa-bus"></i> <span>CATA bus stop nearby</span></div>
+          <div class="local-highlight"><i class="fas fa-shopping-bag"></i> <span>Close to shops, cafes, and services</span></div>
+          <div class="local-highlight"><i class="fas fa-football-ball"></i> <span>Walking distance to Beaver Stadium</span></div>
+          <div class="local-highlight"><i class="fas fa-tree"></i> <span>Quiet residential street with mature trees</span></div>
+        </div>
+        <div class="location-card">
+          <h4><i class="fas fa-calendar-alt"></i> Key State College Dates</h4>
+          <table class="semester-table">
+            <thead><tr><th>Event</th><th>Typical Dates</th></tr></thead>
+            <tbody>
+              <tr><td>Fall Semester Start</td><td>Mid-August</td></tr>
+              <tr><td>Parents Weekend</td><td>October</td></tr>
+              <tr><td>Homecoming</td><td>October</td></tr>
+              <tr><td>THON Weekend</td><td>February</td></tr>
+              <tr><td>Spring Semester Start</td><td>January</td></tr>
+              <tr><td>Spring Commencement</td><td>May</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Properties ── -->
+<section class="section" style="background:var(--bg)">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Our Properties</div>
+      <h2>Two Homes on Washington Place</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="grid-2">
+      <!-- 120 Washington -->
+      <div class="property-card">
+        <div class="property-card-img" style="height:280px">
+          <img src="https://picsum.photos/seed/120wash-front/900/600" alt="120 Washington Place State College exterior" loading="lazy">
+          <div class="property-card-badges">
+            <span class="badge badge-rented">Currently Occupied</span>
+            <span class="badge badge-long-term">Annual Lease</span>
+          </div>
+        </div>
+        <div class="property-card-body">
+          <div class="property-card-location"><i class="fas fa-map-marker-alt"></i> 120 Washington Place, State College, PA</div>
+          <h3 class="property-card-title" style="font-size:1.3rem">120 Washington Place</h3>
+          <p style="font-size:0.875rem;margin-bottom:1rem">A spacious, beautifully maintained home ideal for faculty, visiting professors, research professionals, and graduate students with families. Features an updated kitchen, large living areas, and a tranquil backyard.</p>
+          <div class="property-card-details">
+            <div class="property-detail"><i class="fas fa-bed"></i> 4 Bedrooms</div>
+            <div class="property-detail"><i class="fas fa-bath"></i> 3 Bathrooms</div>
+            <div class="property-detail"><i class="fas fa-ruler-combined"></i> ~2,000 sqft</div>
+          </div>
+          <div class="amenities-grid" style="margin:1rem 0">
+            <div class="amenity-item"><i class="fas fa-wifi"></i> High-Speed Internet</div>
+            <div class="amenity-item"><i class="fas fa-snowflake"></i> Central A/C</div>
+            <div class="amenity-item"><i class="fas fa-car"></i> Off-Street Parking</div>
+            <div class="amenity-item"><i class="fas fa-leaf"></i> Backyard</div>
+          </div>
+          <div class="property-card-price">
+            <div class="price-tag">Contact for Pricing <span style="font-size:0.75rem">/ month</span></div>
+            <a href="properties/120-washington.html" class="btn btn-secondary">View Full Details</a>
+          </div>
+          <div class="notice-box info" style="margin-top:1rem">
+            <strong>Ideal Tenant Profile</strong>
+            Faculty, visiting professors, research professionals, and graduate students with families seeking an annual lease.
+          </div>
+        </div>
+      </div>
+
+      <!-- 124 Washington -->
+      <div class="property-card">
+        <div class="property-card-img" style="height:280px">
+          <img src="https://picsum.photos/seed/124wash-front/900/600" alt="124 Washington Place State College exterior" loading="lazy">
+          <div class="property-card-badges">
+            <span class="badge badge-available">Available June 1, 2026</span>
+            <span class="badge badge-short-term">Short-Term Stays</span>
+          </div>
+        </div>
+        <div class="property-card-body">
+          <div class="property-card-location"><i class="fas fa-map-marker-alt"></i> 124 Washington Place, State College, PA</div>
+          <h3 class="property-card-title" style="font-size:1.3rem">124 Washington Place</h3>
+          <p style="font-size:0.875rem;margin-bottom:1rem">A fully furnished, beautifully appointed home perfect for short-term stays — visiting family, graduation weekends, game days, Parents Weekend, and other Penn State events. Book by the week.</p>
+          <div class="property-card-details">
+            <div class="property-detail"><i class="fas fa-bed"></i> 3 Bedrooms</div>
+            <div class="property-detail"><i class="fas fa-bath"></i> 2 Bathrooms</div>
+            <div class="property-detail"><i class="fas fa-calendar-week"></i> Weekly Booking</div>
+          </div>
+          <div class="amenities-grid" style="margin:1rem 0">
+            <div class="amenity-item"><i class="fas fa-couch"></i> Fully Furnished</div>
+            <div class="amenity-item"><i class="fas fa-wifi"></i> High-Speed Internet</div>
+            <div class="amenity-item"><i class="fas fa-tv"></i> Smart TV</div>
+            <div class="amenity-item"><i class="fas fa-car"></i> Parking</div>
+          </div>
+          <div class="property-card-price">
+            <div class="price-tag">Contact for Rates <span style="font-size:0.75rem">/ week</span></div>
+            <a href="properties/124-washington.html" class="btn btn-primary">Book Now</a>
+          </div>
+          <div class="notice-box success" style="margin-top:1rem">
+            <strong><i class="fas fa-check-circle"></i> Available from June 1, 2026</strong>
+            Perfect for graduation season, summer, and Penn State football weekends.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparison Table -->
+    <div style="margin-top:3rem">
+      <h3 style="text-align:center;margin-bottom:1.5rem">Property Comparison</h3>
+      <div style="overflow-x:auto">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>120 Washington Place</th>
+              <th>124 Washington Place</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Rental Type</td><td>Annual Lease (12 months)</td><td>Short-Term / Weekly</td></tr>
+            <tr><td>Bedrooms</td><td>4</td><td>3</td></tr>
+            <tr><td>Bathrooms</td><td>3</td><td>2</td></tr>
+            <tr><td>Approx. Size</td><td>~2,000 sqft</td><td>~1,500 sqft</td></tr>
+            <tr><td>Furnished</td><td>Unfurnished</td><td>Fully Furnished</td></tr>
+            <tr><td>Ideal For</td><td>Faculty, Grad Students, Families</td><td>Visitors, Events, Friends & Family</td></tr>
+            <tr><td>Pets Allowed</td><td>No</td><td>No</td></tr>
+            <tr><td>Smoking</td><td>No Smoking</td><td>No Smoking</td></tr>
+            <tr><td>Parking</td><td>Off-Street</td><td>Off-Street</td></tr>
+            <tr><td>Availability</td><td>Contact for Next Opening</td><td>June 1, 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SEO Section ── -->
+<section class="section bg-white">
+  <div class="container" style="max-width:800px">
+    <h2 style="text-align:center;margin-bottom:1.5rem">About State College Rentals</h2>
+    <p>State College, Pennsylvania is home to Penn State University, one of the nation's largest and most respected research universities. The surrounding community offers excellent schools, cultural institutions, and a high quality of life that attracts faculty, researchers, and families from around the world.</p>
+    <p>Washington Place is among the most desirable residential streets in State College — a quiet, tree-lined block within easy walking distance of the university, downtown, and all amenities. Both DLZ Properties LLC homes on Washington Place have been meticulously maintained and are move-in ready.</p>
+    <p>Whether you're a visiting professor on a semester appointment, a tenure-track faculty member looking for a comfortable family home, or a family visiting for graduation, we have the right property for you.</p>
+    <div style="text-align:center;margin-top:2rem">
+      <a href="apply.html" class="btn btn-primary btn-lg"><i class="fas fa-file-alt"></i> Start Your Application</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Lead Capture ── -->
+<section class="section-sm" style="background:var(--bg)">
+  <div class="container" style="max-width:700px">
+    <div class="lead-capture">
+      <h2>Get Notified First</h2>
+      <p>Join our waiting list for Pennsylvania properties. We often lease before publicly listing.</p>
+      <form class="lead-form" data-lead-form="pa-waitlist">
+        <input type="text" name="name" placeholder="Your name">
+        <input type="email" name="email" placeholder="Email address" required>
+        <input type="hidden" name="region" value="Pennsylvania">
+        <button type="submit" class="btn btn-accent">Join Waitlist</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-wrap">
+          <img src="images/logo.png" alt="DLZ Properties" onerror="this.style.display='none'">
+          <div><div class="brand-name">DLZ Properties</div><div class="brand-sub">LLC</div></div>
+        </div>
+        <p>Quality residential rentals in State College, Pennsylvania and Palm Harbor, Florida.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Properties</h5>
+        <ul>
+          <li><a href="pennsylvania.html">Pennsylvania Properties</a></li>
+          <li><a href="florida.html">Florida Properties</a></li>
+          <li><a href="properties/120-washington.html">120 Washington Pl, SC</a></li>
+          <li><a href="properties/124-washington.html">124 Washington Pl, SC</a></li>
+          <li><a href="properties/3652-country-pointe.html">3652 Country Pointe, PH</a></li>
+          <li><a href="properties/3789-palace-drive.html">3789 Palace Dr, PH</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="availability.html">Availability</a></li>
+          <li><a href="apply.html">Apply / Book</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="fair-housing.html">Fair Housing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@dlzproperties.com</span></div>
+        <div class="footer-contact-item"><i class="fas fa-phone"></i><span>[Your Phone Number]</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 DLZ Properties LLC. All rights reserved.</p>
+      <div class="footer-bottom-links"><a href="privacy.html">Privacy</a><a href="fair-housing.html">Fair Housing</a><a href="contact.html">Contact</a></div>
+    </div>
+  </div>
+</footer>
+
+<div id="lightbox" class="lightbox">
+  <button class="lightbox-close" id="lightboxClose"><i class="fas fa-times"></i></button>
+  <button class="lightbox-prev" id="lightboxPrev"><i class="fas fa-chevron-left"></i></button>
+  <img src="" alt="" class="lightbox-img" id="lightboxImg">
+  <button class="lightbox-next" id="lightboxNext"><i class="fas fa-chevron-right"></i></button>
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

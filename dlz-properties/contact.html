@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | DLZ Properties LLC</title>
+  <meta name="description" content="Contact DLZ Properties LLC. We respond within 24 hours to all inquiries about our rentals in State College, PA and Palm Harbor, FL.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .contact-layout { display: grid; grid-template-columns: 1fr 420px; gap: 3rem; align-items: start; }
+    .contact-card { background: var(--white); border-radius: var(--radius-xl); border: 1px solid var(--border); padding: 2rem; box-shadow: var(--shadow-md); }
+    .contact-method { display: flex; align-items: flex-start; gap: 1rem; padding: 1.25rem; background: var(--bg); border-radius: var(--radius-lg); border: 1px solid var(--border); margin-bottom: 1rem; transition: var(--transition); }
+    .contact-method:hover { border-color: var(--secondary); background: rgba(30,52,114,0.03); }
+    .contact-method-icon { width: 44px; height: 44px; background: linear-gradient(135deg, var(--secondary), var(--primary)); color: var(--white); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .contact-method-info strong { display: block; font-size: 0.875rem; color: var(--dark); margin-bottom: 0.15rem; }
+    .contact-method-info span { font-size: 0.875rem; color: var(--text-light); }
+    .contact-method-info a { color: var(--secondary); font-weight: 600; }
+    @media (max-width: 900px) { .contact-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="DLZ Properties LLC" onerror="this.style.display='none'">
+      <div class="nav-logo-text"><div class="brand-name">DLZ Properties</div><div class="brand-sub">LLC</div></div>
+    </a>
+    <ul class="nav-links">
+      <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+      <li class="nav-item"><a href="#" class="nav-link has-dropdown">Properties</a>
+        <div class="nav-dropdown">
+          <a href="pennsylvania.html"><i class="fas fa-map-marker-alt"></i> Pennsylvania</a>
+          <a href="florida.html"><i class="fas fa-map-marker-alt"></i> Florida</a>
+          <div class="nav-dropdown-divider"></div>
+          <a href="properties/120-washington.html"><i class="fas fa-home"></i> 120 Washington Pl, SC</a>
+          <a href="properties/124-washington.html"><i class="fas fa-home"></i> 124 Washington Pl, SC</a>
+          <a href="properties/3652-country-pointe.html"><i class="fas fa-home"></i> 3652 Country Pointe, PH</a>
+          <a href="properties/3789-palace-drive.html"><i class="fas fa-home"></i> 3789 Palace Drive, PH</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="availability.html" class="nav-link">Availability</a></li>
+      <li class="nav-item"><a href="apply.html" class="nav-link">Apply / Book</a></li>
+      <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+      <li class="nav-item"><a href="contact.html" class="nav-link active">Contact</a></li>
+    </ul>
+    <div class="nav-cta"><a href="apply.html" class="btn btn-primary btn-sm">Apply Now</a></div>
+    <button class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-mobile" id="mobileNav">
+  <div class="nav-mobile-section"><h6>Navigation</h6>
+    <a href="index.html">Home</a><a href="availability.html">Availability</a>
+    <a href="apply.html">Apply / Book</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-mobile-section"><h6>Properties</h6>
+    <a href="pennsylvania.html">Pennsylvania</a><a href="florida.html">Florida</a>
+    <a href="properties/120-washington.html">120 Washington Pl</a><a href="properties/124-washington.html">124 Washington Pl</a>
+    <a href="properties/3652-country-pointe.html">3652 Country Pointe</a><a href="properties/3789-palace-drive.html">3789 Palace Drive</a>
+  </div>
+  <a href="apply.html" class="btn btn-primary">Apply Now</a>
+</div>
+
+<div class="page-hero page-top">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Contact</span></div>
+    <h1>Get in Touch</h1>
+    <p>We respond to all inquiries within 24 hours. We look forward to hearing from you.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-layout">
+
+      <!-- Contact Form -->
+      <div>
+        <div class="contact-card">
+          <h2 style="margin-bottom:0.5rem">Send Us a Message</h2>
+          <p style="margin-bottom:1.75rem">Have questions about a property? Looking to schedule a showing? Use the form below.</p>
+
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Your Name <span class="required">*</span></label>
+                <input type="text" name="name" class="form-control" placeholder="Full name" required autocomplete="name">
+                <div class="form-error">Name is required.</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address <span class="required">*</span></label>
+                <input type="email" name="email" class="form-control" placeholder="your@email.com" required autocomplete="email">
+                <div class="form-error">Valid email required.</div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" name="phone" class="form-control" placeholder="(555) 555-5555" autocomplete="tel">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Property of Interest</label>
+                <select name="property" class="form-control" id="contactProperty">
+                  <option value="">Any / General Inquiry</option>
+                  <option>120 Washington Place, State College PA</option>
+                  <option>124 Washington Place, State College PA</option>
+                  <option>3652 Country Pointe Place, Palm Harbor FL</option>
+                  <option>3789 Palace Drive, Palm Harbor FL</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subject / Inquiry Type</label>
+              <select name="subject" class="form-control">
+                <option value="">Select...</option>
+                <option>General Question</option>
+                <option>Schedule a Showing</option>
+                <option>Availability Question</option>
+                <option>Booking Inquiry (Short-Term)</option>
+                <option>Application Status</option>
+                <option>Maintenance Request (Current Tenant)</option>
+                <option>Payment Question</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message <span class="required">*</span></label>
+              <textarea name="message" class="form-control" rows="5" placeholder="Tell us about your inquiry — desired move-in date, questions about the property, or anything else..." required></textarea>
+              <div class="form-error">Please enter your message.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Best Time to Contact You</label>
+              <select name="bestContactTime" class="form-control">
+                <option value="">No preference</option>
+                <option>Morning (8am–12pm)</option>
+                <option>Afternoon (12pm–5pm)</option>
+                <option>Evening (5pm–8pm)</option>
+                <option>Anytime</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full btn-lg"><i class="fas fa-paper-plane"></i> Send Message</button>
+            <p style="font-size:0.78rem;color:var(--text-light);text-align:center;margin-top:0.75rem">We respond within 24 hours. Your information is kept private.</p>
+          </form>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div>
+        <h3 style="margin-bottom:1.5rem">Contact Information</h3>
+
+        <div class="contact-method">
+          <div class="contact-method-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-method-info">
+            <strong>Email</strong>
+            <span><a href="mailto:info@dlzproperties.com">info@dlzproperties.com</a></span>
+            <span style="display:block;font-size:0.78rem;margin-top:0.2rem;color:var(--text-light)">Response within 24 hours</span>
+          </div>
+        </div>
+
+        <div class="contact-method">
+          <div class="contact-method-icon"><i class="fas fa-phone"></i></div>
+          <div class="contact-method-info">
+            <strong>Phone / Text</strong>
+            <span><a href="tel:+15555555555">[Your Phone Number]</a></span>
+            <span style="display:block;font-size:0.78rem;margin-top:0.2rem;color:var(--text-light)">Available Mon–Sat, 9am–7pm</span>
+          </div>
+        </div>
+
+        <div class="contact-method">
+          <div class="contact-method-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="contact-method-info">
+            <strong>Pennsylvania Properties</strong>
+            <span>Washington Place, State College, PA 16801</span>
+          </div>
+        </div>
+
+        <div class="contact-method">
+          <div class="contact-method-icon"><i class="fas fa-sun"></i></div>
+          <div class="contact-method-info">
+            <strong>Florida Properties</strong>
+            <span>Palm Harbor, FL 34684</span>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem">
+          <h4 style="margin-bottom:1rem">Payment Methods</h4>
+          <div class="grid-2" style="gap:0.75rem">
+            <div class="payment-method">
+              <div class="payment-icon">💸</div>
+              <h4>Zelle</h4>
+              <p style="font-size:0.8rem">Fast bank-to-bank transfers</p>
+              <div class="payment-handle">[Your Zelle]</div>
+            </div>
+            <div class="payment-method">
+              <div class="payment-icon">💚</div>
+              <h4>CashApp</h4>
+              <p style="font-size:0.8rem">Quick digital payments</p>
+              <div class="payment-handle">[Your $CashTag]</div>
+            </div>
+          </div>
+          <p style="font-size:0.78rem;color:var(--text-light);margin-top:0.75rem">Payment details will be provided after application approval. Do not send payment without written confirmation.</p>
+        </div>
+
+        <div style="margin-top:2rem">
+          <h4 style="margin-bottom:1rem">Quick Links</h4>
+          <div style="display:flex;flex-direction:column;gap:0.5rem">
+            <a href="availability.html" class="btn btn-outline-primary" style="justify-content:flex-start"><i class="fas fa-calendar"></i> View Availability</a>
+            <a href="apply.html" class="btn btn-secondary" style="justify-content:flex-start"><i class="fas fa-file-alt"></i> Submit Application</a>
+            <a href="fair-housing.html" class="btn btn-ghost" style="justify-content:flex-start"><i class="fas fa-shield-alt"></i> Fair Housing Notice</a>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div style="margin-top:2.5rem">
+          <h4 style="margin-bottom:1rem">Frequently Asked Questions</h4>
+          <div>
+            <div class="faq-item" style="border-bottom:1px solid var(--border)">
+              <div class="faq-question" style="padding:0.85rem 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:0.9rem">
+                How quickly do you respond to inquiries?
+                <i class="fas fa-chevron-down" style="color:var(--accent);font-size:0.8rem;transition:var(--transition)"></i>
+              </div>
+              <div class="faq-answer" style="display:none;padding-bottom:0.85rem;font-size:0.875rem;color:var(--text-light)">We respond to all inquiries within 24 hours, typically much sooner on business days.</div>
+            </div>
+            <div class="faq-item" style="border-bottom:1px solid var(--border)">
+              <div class="faq-question" style="padding:0.85rem 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:0.9rem">
+                Can I schedule a virtual tour?
+                <i class="fas fa-chevron-down" style="color:var(--accent);font-size:0.8rem;transition:var(--transition)"></i>
+              </div>
+              <div class="faq-answer" style="display:none;padding-bottom:0.85rem;font-size:0.875rem;color:var(--text-light)">Yes! We can arrange video walkthroughs via FaceTime or Zoom for out-of-area applicants. Contact us to schedule.</div>
+            </div>
+            <div class="faq-item" style="border-bottom:1px solid var(--border)">
+              <div class="faq-question" style="padding:0.85rem 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:0.9rem">
+                What is your pet policy?
+                <i class="fas fa-chevron-down" style="color:var(--accent);font-size:0.8rem;transition:var(--transition)"></i>
+              </div>
+              <div class="faq-answer" style="display:none;padding-bottom:0.85rem;font-size:0.875rem;color:var(--text-light)">All DLZ Properties are strictly no-pets properties. No exceptions. This applies to all animals including dogs, cats, and any other pets.</div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question" style="padding:0.85rem 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:0.9rem">
+                How do I pay rent?
+                <i class="fas fa-chevron-down" style="color:var(--accent);font-size:0.8rem;transition:var(--transition)"></i>
+              </div>
+              <div class="faq-answer" style="display:none;padding-bottom:0.85rem;font-size:0.875rem;color:var(--text-light)">Rent is paid via Zelle or CashApp. Payment details and due dates are specified in your lease agreement.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo-wrap"><img src="images/logo.png" alt="DLZ Properties" onerror="this.style.display='none'"><div><div class="brand-name">DLZ Properties</div><div class="brand-sub">LLC</div></div></div><p>Quality residential rentals in State College, Pennsylvania and Palm Harbor, Florida.</p></div>
+      <div class="footer-col"><h5>Properties</h5><ul><li><a href="pennsylvania.html">Pennsylvania</a></li><li><a href="florida.html">Florida</a></li><li><a href="properties/120-washington.html">120 Washington Pl</a></li><li><a href="properties/124-washington.html">124 Washington Pl</a></li><li><a href="properties/3652-country-pointe.html">3652 Country Pointe</a></li><li><a href="properties/3789-palace-drive.html">3789 Palace Drive</a></li></ul></div>
+      <div class="footer-col"><h5>Quick Links</h5><ul><li><a href="availability.html">Availability</a></li><li><a href="apply.html">Apply / Book</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="fair-housing.html">Fair Housing</a></li></ul></div>
+      <div class="footer-col"><h5>Contact</h5><div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@dlzproperties.com</span></div><div class="footer-contact-item"><i class="fas fa-phone"></i><span>[Your Phone]</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 DLZ Properties LLC. All rights reserved.</p><div class="footer-bottom-links"><a href="privacy.html">Privacy</a><a href="fair-housing.html">Fair Housing</a><a href="contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+// FAQ toggle
+document.querySelectorAll('.faq-question').forEach(q => {
+  q.addEventListener('click', () => {
+    const answer = q.nextElementSibling;
+    const icon = q.querySelector('i');
+    const isOpen = answer.style.display !== 'none';
+    answer.style.display = isOpen ? 'none' : 'block';
+    icon.style.transform = isOpen ? '' : 'rotate(180deg)';
+  });
+});
+// Pre-select from URL
+const p = new URLSearchParams(window.location.search).get('property');
+if (p) {
+  const sel = document.getElementById('contactProperty');
+  for (let opt of sel.options) {
+    if (opt.value.toLowerCase().includes(p.replace(/-/g,' '))) { sel.value = opt.value; break; }
+  }
+}
+</script>
+</body>
+</html>
